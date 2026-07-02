@@ -5,7 +5,7 @@ import { CheckoutFormGradients } from '@/components/gradients/checkout-form-grad
 import { type Environments, initializePaddle, type Paddle } from '@paddle/paddle-js';
 import type { CheckoutEventsData } from '@paddle/paddle-js/types/checkout/events';
 import throttle from 'lodash.throttle';
-import { useParams } from 'next/navigation';
+import { useParams, useSearchParams } from 'next/navigation';
 import { useCallback, useEffect, useState } from 'react';
 
 interface PathParams {
@@ -21,9 +21,11 @@ interface Props {
   successUrl?: string;
 }
 
-export function CheckoutContents({ userEmail, priceId: priceIdProp, successUrl }: Props) {
+export function CheckoutContents({ userEmail, priceId: priceIdProp, successUrl: successUrlProp }: Props) {
   const params = useParams<PathParams>();
+  const query = useSearchParams();
   const priceId = priceIdProp ?? params.priceId;
+  const successUrl = successUrlProp ?? query.get('successUrl') ?? '/checkout/success';
   const [quantity, setQuantity] = useState<number>(1);
   const [paddle, setPaddle] = useState<Paddle | null>(null);
   const [checkoutData, setCheckoutData] = useState<CheckoutEventsData | null>(null);
@@ -31,6 +33,10 @@ export function CheckoutContents({ userEmail, priceId: priceIdProp, successUrl }
   const handleCheckoutEvents = (event: CheckoutEventsData) => {
     setCheckoutData(event);
   };
+
+  const redirectToPricingError = useCallback(() => {
+    window.location.href = '/pricing?error=checkout_error';
+  }, []);
 
   const updateItems = useCallback(
     throttle((paddle: Paddle, priceId: string, quantity: number) => {
@@ -48,6 +54,9 @@ export function CheckoutContents({ userEmail, priceId: priceIdProp, successUrl }
           if (event.data && event.name) {
             handleCheckoutEvents(event.data);
           }
+          if (event.name === 'checkout.error' || event.name === 'checkout.failed' || event.name === 'checkout.closed') {
+            redirectToPricingError();
+          }
         },
         checkout: {
           settings: {
@@ -58,7 +67,7 @@ export function CheckoutContents({ userEmail, priceId: priceIdProp, successUrl }
             frameTarget: 'paddle-checkout-frame',
             frameInitialHeight: 450,
             frameStyle: 'width: 100%; background-color: transparent; border: none',
-            successUrl: successUrl ?? '/checkout/success',
+            successUrl,
           },
         },
       }).then(async (paddle) => {
@@ -71,7 +80,7 @@ export function CheckoutContents({ userEmail, priceId: priceIdProp, successUrl }
         }
       });
     }
-  }, [paddle?.Initialized, priceId, userEmail, successUrl]);
+  }, [paddle?.Initialized, priceId, userEmail, successUrl, redirectToPricingError]);
 
   useEffect(() => {
     if (paddle && priceId && paddle.Initialized) {

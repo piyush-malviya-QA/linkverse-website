@@ -11,6 +11,12 @@ export interface Tier {
   // `comingSoon` to false to turn the CTA into a live /checkout link.
   priceId: string;
   comingSoon: boolean;
+  // Monthly/yearly display prices and the Paddle price IDs they link to.
+  // During testing both price IDs can point to the same Paddle price.
+  monthlyPrice: string;
+  yearlyPrice: string;
+  monthlyPriceId: string;
+  yearlyPriceId: string;
 }
 
 // Existing LinkVerse Paddle catalog (sandbox):
@@ -39,14 +45,18 @@ export const PricingTier: Tier[] = [
     featured: false,
     priceId: '',
     comingSoon: false,
+    monthlyPrice: '',
+    yearlyPrice: '',
+    monthlyPriceId: '',
+    yearlyPriceId: '',
   },
   {
     name: 'Pro',
     id: 'pro',
     icon: '/assets/icons/price-tiers/pro-icon.svg',
-    price: 'Coming soon',
-    priceSuffix: '',
-    description: 'Power features for heavy savers. Launching soon — pricing to be announced.',
+    price: '$0',
+    priceSuffix: 'forever',
+    description: 'Power features for heavy savers.',
     features: [
       'Everything in Free',
       'Higher sync limits',
@@ -56,6 +66,10 @@ export const PricingTier: Tier[] = [
     ],
     featured: true,
     priceId: PRO_PRICE_ID,
-    comingSoon: true,
+    comingSoon: false,
+    monthlyPrice: '$0/month',
+    yearlyPrice: '$0/year',
+    monthlyPriceId: PRO_PRICE_ID,
+    yearlyPriceId: PRO_PRICE_ID,
   },
 ];
