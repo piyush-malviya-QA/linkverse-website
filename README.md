@@ -43,21 +43,33 @@ npm run build                        # production build
 The Supabase billing tables (`public.customers`, `public.subscriptions`) have already been
 created in project `wiydzctrxqkwasmbouzt` with RLS + authenticated-read policies.
 
-## Deployment (Vercel — Git / dashboard import)
+## Deployment (Vercel)
 
-This app lives in the `website/` subdirectory of the LinkVerse repo, which is **not yet a git
-repository**. To deploy via Vercel's Git integration:
+- **Source:** [github.com/piyush-malviya-QA/linkverse-website](https://github.com/piyush-malviya-QA/linkverse-website) (private).
+- **Vercel project:** `geassforge/linkverse-website`.
+- **Live:** https://linkverse-website.vercel.app (production alias; also aliases to the
+  `geassforge.com` domain once added — see below).
 
-1. Put the code under version control and push it to GitHub/GitLab/Bitbucket — either:
-   - init at the repo root and push the whole repo, or
-   - init inside `website/` and push just this app.
-2. In the **Vercel dashboard → Add New → Project**, import that repo.
-3. **Framework Preset:** Next.js. **Root Directory:** `website` (skip this if you pushed only
-   the `website/` folder as its own repo). Build command / output are auto-detected.
-4. Add all environment variables from the table above (mark the three secrets as sensitive).
-5. Deploy. Then complete the post-deploy configuration below.
+The public env vars (`NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`,
+`NEXT_PUBLIC_SITE_URL`, `NEXT_PUBLIC_PADDLE_ENV=sandbox`) are already set on Vercel for
+Production and Development via `vercel env add`. Still to add (Paddle dashboard secrets, and
+Preview-environment copies — Preview is branch-scoped and needs the GitHub repo connected
+first, see below):
 
-(Prefer the CLI? `vercel login` then `vercel --cwd website` also works.)
+```bash
+vercel env add SUPABASE_SERVICE_ROLE_KEY production
+vercel env add PADDLE_API_KEY production
+vercel env add NEXT_PUBLIC_PADDLE_CLIENT_TOKEN production
+vercel env add PADDLE_NOTIFICATION_WEBHOOK_SECRET production
+```
+
+Then redeploy: `vercel deploy --prod --yes` (or `vercel --cwd website` from the repo root).
+
+**GitHub → Vercel auto-deploy is not connected yet** — `vercel link` failed to attach the repo
+automatically ("Failed to connect ... to project"), so pushes to `main` won't currently trigger
+a deploy. Connect it from **Vercel dashboard → Project → Settings → Git → Connect Git
+Repository** and select `piyush-malviya-QA/linkverse-website`. Until then, deploy manually with
+`vercel deploy --prod --yes`.
 
 ### Post-deploy configuration (needs dashboard/DNS access)
 
