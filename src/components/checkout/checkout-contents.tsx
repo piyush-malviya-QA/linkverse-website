@@ -15,10 +15,15 @@ interface PathParams {
 
 interface Props {
   userEmail?: string;
+  /** Overrides the `[priceId]` route param — used by pages that aren't under /checkout/[priceId] (e.g. /pricing). */
+  priceId?: string;
+  /** Where Paddle redirects after a successful payment. Defaults to /checkout/success. */
+  successUrl?: string;
 }
 
-export function CheckoutContents({ userEmail }: Props) {
-  const { priceId } = useParams<PathParams>();
+export function CheckoutContents({ userEmail, priceId: priceIdProp, successUrl }: Props) {
+  const params = useParams<PathParams>();
+  const priceId = priceIdProp ?? params.priceId;
   const [quantity, setQuantity] = useState<number>(1);
   const [paddle, setPaddle] = useState<Paddle | null>(null);
   const [checkoutData, setCheckoutData] = useState<CheckoutEventsData | null>(null);
@@ -53,7 +58,7 @@ export function CheckoutContents({ userEmail }: Props) {
             frameTarget: 'paddle-checkout-frame',
             frameInitialHeight: 450,
             frameStyle: 'width: 100%; background-color: transparent; border: none',
-            successUrl: '/checkout/success',
+            successUrl: successUrl ?? '/checkout/success',
           },
         },
       }).then(async (paddle) => {
@@ -66,7 +71,7 @@ export function CheckoutContents({ userEmail }: Props) {
         }
       });
     }
-  }, [paddle?.Initialized, priceId, userEmail]);
+  }, [paddle?.Initialized, priceId, userEmail, successUrl]);
 
   useEffect(() => {
     if (paddle && priceId && paddle.Initialized) {

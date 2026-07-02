@@ -5,8 +5,10 @@ export async function GET(request: Request) {
   const { searchParams, origin } = new URL(request.url);
   const code = searchParams.get('code');
   const type = searchParams.get('type');
-  // Password-recovery links land here first; route them to the reset form.
-  // Otherwise honor an explicit "next", defaulting to the home page.
+  // Signup confirmation now redirects to the shared Edge Function
+  // (auth-callback) that mobile/extension already use, so the only traffic
+  // expected here is password-recovery links from resetPasswordForEmail().
+  // The "next" fallback is kept for any other Supabase-issued redirect.
   const next = type === 'recovery' ? '/reset-password' : (searchParams.get('next') ?? '/');
 
   if (code) {

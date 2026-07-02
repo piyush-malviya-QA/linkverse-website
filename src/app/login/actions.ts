@@ -19,31 +19,3 @@ export async function login(data: FormData) {
   revalidatePath('/', 'layout');
   redirect('/');
 }
-
-export async function signInWithGithub() {
-  const supabase = await createClient();
-  const { data } = await supabase.auth.signInWithOAuth({
-    provider: 'github',
-    options: {
-      redirectTo: `${process.env.NEXT_PUBLIC_SITE_URL ?? 'https://geassforge.com'}/auth/callback`,
-    },
-  });
-  if (data.url) {
-    redirect(data.url);
-  }
-}
-
-export async function loginAnonymously() {
-  const supabase = await createClient();
-  const { error: signInError } = await supabase.auth.signInAnonymously();
-  const { error: updateUserError } = await supabase.auth.updateUser({
-    email: `linkverse+${Date.now().toString(36)}@example.com`,
-  });
-
-  if (signInError || updateUserError) {
-    return { error: true };
-  }
-
-  revalidatePath('/', 'layout');
-  redirect('/');
-}
