@@ -10,6 +10,7 @@ import { Separator } from '@/components/ui/separator';
 import { Tabs, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { FeaturedCardGradient } from '@/components/gradients/featured-card-gradient';
 import { CHROME_STORE_URL } from '@/constants/links';
+import { createPaddleCheckout } from '@/app/pricing/actions';
 import { cn } from '@/lib/utils';
 
 export function Pricing() {
@@ -37,9 +38,6 @@ export function Pricing() {
               : tier.monthlyPrice || tier.price
             : tier.price;
           const priceId = billingPeriod === 'yearly' ? tier.yearlyPriceId : tier.monthlyPriceId;
-          const checkoutUrl = priceId
-            ? `/checkout/${priceId}?successUrl=${encodeURIComponent('/pricing?subscribed=true')}`
-            : '';
 
           return (
             <div
@@ -74,9 +72,13 @@ export function Pricing() {
                     </Link>
                   </Button>
                 ) : (
-                  <Button className={'w-full'} variant={'secondary'} asChild={true}>
-                    <Link href={checkoutUrl}>Subscribe</Link>
-                  </Button>
+                  <form action={createPaddleCheckout} className={'w-full'}>
+                    <input type="hidden" name="priceId" value={priceId} />
+                    <input type="hidden" name="successUrl" value={'/pricing?subscribed=true'} />
+                    <Button type="submit" className={'w-full'} variant={'secondary'}>
+                      Subscribe
+                    </Button>
+                  </form>
                 )}
               </div>
               <ul className={'px-8 pb-8 flex flex-col gap-4'}>
