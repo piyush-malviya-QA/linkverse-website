@@ -12,7 +12,7 @@ export function SidebarUserInfo() {
 
   async function handleLogout(e: MouseEvent) {
     e.preventDefault();
-    await supabase.auth.signOut();
+    await supabase.auth.signOut({ scope: 'local' });
     location.reload();
   }
 

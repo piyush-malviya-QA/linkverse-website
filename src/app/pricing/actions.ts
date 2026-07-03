@@ -24,6 +24,8 @@ export async function createPaddleCheckout(formData: FormData) {
     ? successUrl
     : `${process.env.NEXT_PUBLIC_SITE_URL ?? 'https://geassforge.com'}${successUrl}`;
 
+  let checkoutUrl: string;
+
   try {
     const response = await fetch(`${paddleApiBase}/checkouts`, {
       method: 'POST',
@@ -44,9 +46,11 @@ export async function createPaddleCheckout(formData: FormData) {
     }
 
     const result = (await response.json()) as PaddleCheckoutResponse;
-    redirect(result.data.url);
+    checkoutUrl = result.data.url;
   } catch (e) {
     console.error('Error creating Paddle checkout:', e);
     redirect('/pricing?error=checkout_error');
   }
+
+  redirect(checkoutUrl!);
 }
