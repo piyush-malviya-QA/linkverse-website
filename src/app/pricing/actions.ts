@@ -1,13 +1,7 @@
 'use server';
 
 import { redirect } from 'next/navigation';
-
-interface PaddleCheckoutResponse {
-  data: {
-    id: string;
-    url: string;
-  };
-}
+import { getPaddleInstance } from '@/utils/paddle/get-paddle-instance';
 
 export async function createPaddleCheckout(formData: FormData) {
   const priceId = formData.get('priceId') as string;
@@ -17,9 +11,6 @@ export async function createPaddleCheckout(formData: FormData) {
     redirect('/pricing?error=checkout_error');
   }
 
-  const paddleApiBase =
-    process.env.NEXT_PUBLIC_PADDLE_ENV === 'production' ? 'https://api.paddle.com' : 'https://api.sandbox.paddle.com';
-
   const successUrlFull = successUrl.startsWith('http')
     ? successUrl
     : `${process.env.NEXT_PUBLIC_SITE_URL ?? 'https://geassforge.com'}${successUrl}`;
@@ -27,26 +18,18 @@ export async function createPaddleCheckout(formData: FormData) {
   let checkoutUrl: string;
 
   try {
-    const response = await fetch(`${paddleApiBase}/checkouts`, {
-      method: 'POST',
-      headers: {
-        Authorization: `Bearer ${process.env.PADDLE_API_KEY}`,
-        'Content-Type': 'application/json',
-      },
-      body: JSON.stringify({
-        items: [{ price_id: priceId, quantity: 1 }],
-        success_url: successUrlFull,
-        redirect_mode: 'direct',
-      }),
+    const paddle = getPaddleInstance();
+    const transaction = await paddle.transactions.create({
+      items: [{ priceId, quantity: 1 }],
+      checkout: { url: successUrlFull },
     });
 
-    if (!response.ok) {
-      console.error('Paddle checkout creation failed:', response.status, await response.text());
+    if (!transaction.checkout?.url) {
+      console.error('Paddle transaction created but no checkout URL returned');
       redirect('/pricing?error=checkout_error');
     }
 
-    const result = (await response.json()) as PaddleCheckoutResponse;
-    checkoutUrl = result.data.url;
+    checkoutUrl = transaction.checkout.url;
   } catch (e) {
     console.error('Error creating Paddle checkout:', e);
     redirect('/pricing?error=checkout_error');
