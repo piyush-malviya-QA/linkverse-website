@@ -10,9 +10,9 @@ interface FormData {
   password: string;
 }
 
-// Same confirmation landing page mobile/extension already use, so signup
-// confirmation looks and behaves identically across all three surfaces.
-const EMAIL_REDIRECT_TO = 'https://wiydzctrxqkwasmbouzt.supabase.co/functions/v1/auth-callback';
+// Shared confirmation landing page: the mobile app and the extension point
+// their signup emails here too.
+const EMAIL_REDIRECT_TO = `${process.env.NEXT_PUBLIC_SITE_URL ?? 'https://geassforge.com'}/auth/confirmed`;
 
 export async function signup(data: FormData) {
   const supabase = await createClient();
