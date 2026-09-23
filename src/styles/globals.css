@@ -1,5 +1,8 @@
 @import 'tailwindcss';
 
+/* The library (src/library) ships its own Tailwind build; see library.css. */
+@source not '../library';
+
 @plugin "tailwindcss-animate";
 
 @custom-variant dark (&:is(.dark *));

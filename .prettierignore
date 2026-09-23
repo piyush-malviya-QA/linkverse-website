@@ -1,1 +1,3 @@
 pnpm-lock.yaml
+# Vendored from the extension (scripts/vendor-library.sh); keeps its own style.
+src/library

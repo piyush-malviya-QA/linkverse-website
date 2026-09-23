@@ -10,7 +10,7 @@ import { Separator } from '@/components/ui/separator';
 import { Tabs, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { FeaturedCardGradient } from '@/components/gradients/featured-card-gradient';
 import { CHROME_STORE_URL } from '@/constants/links';
-import { createPaddleCheckout } from '@/app/pricing/actions';
+import { createPaddleCheckout } from '@/app/(site)/pricing/actions';
 import { cn } from '@/lib/utils';
 
 export function Pricing() {
