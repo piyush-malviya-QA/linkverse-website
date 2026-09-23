@@ -8,7 +8,7 @@ export async function createPaddleCheckout(formData: FormData) {
   const successUrl = formData.get('successUrl') as string;
 
   if (!priceId) {
-    redirect('/pricing?error=checkout_error');
+    redirect('/linkverse/pricing?error=checkout_error');
   }
 
   const successUrlFull = successUrl.startsWith('http')
@@ -26,13 +26,13 @@ export async function createPaddleCheckout(formData: FormData) {
 
     if (!transaction.checkout?.url) {
       console.error('Paddle transaction created but no checkout URL returned');
-      redirect('/pricing?error=checkout_error');
+      redirect('/linkverse/pricing?error=checkout_error');
     }
 
     checkoutUrl = transaction.checkout.url;
   } catch (e) {
     console.error('Error creating Paddle checkout:', e);
-    redirect('/pricing?error=checkout_error');
+    redirect('/linkverse/pricing?error=checkout_error');
   }
 
   redirect(checkoutUrl!);

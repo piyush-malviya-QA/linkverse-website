@@ -9,7 +9,7 @@ import { createClient } from '@/utils/supabase/server';
 export async function GET(request: Request) {
   const { searchParams, origin } = new URL(request.url);
   const tokenHash = searchParams.get('token_hash');
-  const next = searchParams.get('next') ?? '/pricing';
+  const next = searchParams.get('next') ?? '/linkverse/pricing';
 
   if (tokenHash) {
     const supabase = await createClient();
@@ -19,5 +19,5 @@ export async function GET(request: Request) {
     }
   }
 
-  return NextResponse.redirect(`${origin}/auth/auth-code-error`);
+  return NextResponse.redirect(`${origin}/linkverse/auth/auth-code-error`);
 }

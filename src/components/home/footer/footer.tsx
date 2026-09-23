@@ -19,13 +19,13 @@ export function Footer() {
         </div>
         <div className={'flex flex-col gap-3'}>
           <span className={'text-sm font-semibold'}>Product</span>
-          <Link className={'text-sm text-muted-foreground hover:text-foreground'} href={'/#features'}>
+          <Link className={'text-sm text-muted-foreground hover:text-foreground'} href={'/linkverse#features'}>
             Features
           </Link>
-          <Link className={'text-sm text-muted-foreground hover:text-foreground'} href={'/#how-it-works'}>
+          <Link className={'text-sm text-muted-foreground hover:text-foreground'} href={'/linkverse#how-it-works'}>
             How it works
           </Link>
-          <Link className={'text-sm text-muted-foreground hover:text-foreground'} href={'/#pricing'}>
+          <Link className={'text-sm text-muted-foreground hover:text-foreground'} href={'/linkverse#pricing'}>
             Pricing
           </Link>
         </div>
@@ -43,13 +43,13 @@ export function Footer() {
         </div>
         <div className={'flex flex-col gap-3'}>
           <span className={'text-sm font-semibold'}>Legal</span>
-          <Link className={'text-sm text-muted-foreground hover:text-foreground'} href={'/privacy'}>
+          <Link className={'text-sm text-muted-foreground hover:text-foreground'} href={'/linkverse/privacy'}>
             Privacy Policy
           </Link>
-          <Link className={'text-sm text-muted-foreground hover:text-foreground'} href={'/terms'}>
+          <Link className={'text-sm text-muted-foreground hover:text-foreground'} href={'/linkverse/terms'}>
             Terms of Service
           </Link>
-          <Link className={'text-sm text-muted-foreground hover:text-foreground'} href={'/refund'}>
+          <Link className={'text-sm text-muted-foreground hover:text-foreground'} href={'/linkverse/refund'}>
             Refund Policy
           </Link>
         </div>

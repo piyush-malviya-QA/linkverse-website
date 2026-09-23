@@ -93,7 +93,7 @@ export default function EmailConfirmedPage() {
                     : 'Your account is ready. Go back to the LinkVerse app or extension and sign in.'}
                 </p>
                 <Button variant={'secondary'} className={'w-full'} asChild={true}>
-                  <Link href={state.signedIn ? '/dashboard' : '/login'}>
+                  <Link href={state.signedIn ? '/linkverse/dashboard' : '/linkverse/login'}>
                     {state.signedIn ? 'Go to your dashboard' : 'Sign in on the web'}
                   </Link>
                 </Button>
@@ -111,10 +111,10 @@ export default function EmailConfirmedPage() {
                 </p>
                 <div className={'w-full flex gap-3'}>
                   <Button variant={'secondary'} className={'flex-1'} asChild={true}>
-                    <Link href={'/login'}>Sign in</Link>
+                    <Link href={'/linkverse/login'}>Sign in</Link>
                   </Button>
                   <Button variant={'outline'} className={'flex-1 border-border'} asChild={true}>
-                    <Link href={'/signup'}>Sign up again</Link>
+                    <Link href={'/linkverse/signup'}>Sign up again</Link>
                   </Button>
                 </div>
               </>

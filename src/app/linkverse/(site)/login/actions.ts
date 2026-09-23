@@ -16,6 +16,6 @@ export async function login(data: FormData) {
     return { error: true };
   }
 
-  revalidatePath('/', 'layout');
-  redirect('/dashboard');
+  revalidatePath('/linkverse', 'layout');
+  redirect('/linkverse/dashboard');
 }
