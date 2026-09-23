@@ -15,9 +15,9 @@ interface PathParams {
 
 interface Props {
   userEmail?: string;
-  /** Overrides the `[priceId]` route param — used by pages that aren't under /checkout/[priceId] (e.g. /pricing). */
+  /** Overrides the `[priceId]` route param — used by pages that aren't under /linkverse/checkout/[priceId] (e.g. /linkverse/pricing). */
   priceId?: string;
-  /** Where Paddle redirects after a successful payment. Defaults to /checkout/success. */
+  /** Where Paddle redirects after a successful payment. Defaults to /linkverse/checkout/success. */
   successUrl?: string;
 }
 
@@ -25,7 +25,7 @@ export function CheckoutContents({ userEmail, priceId: priceIdProp, successUrl: 
   const params = useParams<PathParams>();
   const query = useSearchParams();
   const priceId = priceIdProp ?? params.priceId;
-  const successUrl = successUrlProp ?? query.get('successUrl') ?? '/checkout/success';
+  const successUrl = successUrlProp ?? query.get('successUrl') ?? '/linkverse/checkout/success';
   const [quantity, setQuantity] = useState<number>(1);
   const [paddle, setPaddle] = useState<Paddle | null>(null);
   const [checkoutData, setCheckoutData] = useState<CheckoutEventsData | null>(null);
@@ -35,7 +35,7 @@ export function CheckoutContents({ userEmail, priceId: priceIdProp, successUrl: 
   };
 
   const redirectToPricingError = useCallback(() => {
-    window.location.href = '/pricing?error=checkout_error';
+    window.location.href = '/linkverse/pricing?error=checkout_error';
   }, []);
 
   const updateItems = useCallback(

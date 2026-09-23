@@ -34,7 +34,11 @@ export default async function SuccessPage() {
                 <a href={`${APP_SCHEME}checkout-complete`}>Return to LinkVerse app</a>
               </Button>
               <Button variant={'outline'} className={'border-border'} asChild={true}>
-                {data.user ? <Link href={'/dashboard'}>Go to dashboard</Link> : <Link href={'/'}>Go to home</Link>}
+                {data.user ? (
+                  <Link href={'/linkverse/dashboard'}>Go to dashboard</Link>
+                ) : (
+                  <Link href={'/linkverse'}>Go to home</Link>
+                )}
               </Button>
             </div>
           </div>

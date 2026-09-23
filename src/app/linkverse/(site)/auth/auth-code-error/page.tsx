@@ -16,10 +16,10 @@ export default function AuthCodeErrorPage() {
       </p>
       <div className="flex gap-4">
         <Button variant={'secondary'} asChild={true}>
-          <Link href={'/login'}>Back to sign in</Link>
+          <Link href={'/linkverse/login'}>Back to sign in</Link>
         </Button>
         <Button variant={'outline'} className={'border-border'} asChild={true}>
-          <Link href={'/reset-password'}>Reset password</Link>
+          <Link href={'/linkverse/reset-password'}>Reset password</Link>
         </Button>
       </div>
     </div>

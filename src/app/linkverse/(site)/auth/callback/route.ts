@@ -8,7 +8,7 @@ export async function GET(request: Request) {
   // Signup confirmations land on /auth/confirmed and password resets on
   // /reset-password; this route handles any other Supabase-issued redirect
   // that asks for a server-side code exchange.
-  const next = type === 'recovery' ? '/reset-password' : (searchParams.get('next') ?? '/');
+  const next = type === 'recovery' ? '/linkverse/reset-password' : (searchParams.get('next') ?? '/linkverse');
 
   if (code) {
     const supabase = await createClient();
@@ -19,5 +19,5 @@ export async function GET(request: Request) {
   }
 
   // return the user to an error page with instructions
-  return NextResponse.redirect(`${origin}/auth/auth-code-error`);
+  return NextResponse.redirect(`${origin}/linkverse/auth/auth-code-error`);
 }

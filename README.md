@@ -6,17 +6,21 @@ Marketing site + billing/auth pages for LinkVerse, built on the
 
 ## What's here
 
+`geassforge.com` hosts multiple products side by side, each namespaced under its own path
+prefix. LinkVerse lives under `/linkverse` so the domain root is free for future products.
+
 | Route | Purpose |
 | --- | --- |
-| `/` | Marketing landing page (hero, features, how-it-works, platforms, pricing, FAQ). |
-| `/login`, `/signup` | Supabase email/password auth (same project as the app + extension). |
-| `/reset-password` | Password-recovery form. Handles a recovery session, a `code` in the URL, or requesting a fresh reset email. |
-| `/auth/callback` | Supabase email-confirmation / OAuth / recovery redirect. Routes `type=recovery` to `/reset-password`. |
-| `/checkout/[priceId]` | Paddle Checkout for a given price. |
-| `/checkout/success` | Post-checkout thank-you + deep link back to the app (`linkverse://checkout-complete`). |
-| `/api/webhook` | Paddle webhook → writes `customers` + `subscriptions` to Supabase (fulfillment). |
-| `/dashboard/*` | Subscription & payment management for signed-in users. |
-| `/privacy`, `/terms`, `/refund` | Legal pages (required by Paddle as merchant of record). |
+| `/` | Redirects to `/linkverse` (no multi-product landing page yet). |
+| `/linkverse` | LinkVerse marketing landing page (hero, features, how-it-works, platforms, pricing, FAQ). |
+| `/linkverse/login`, `/linkverse/signup` | Supabase email/password auth (same project as the app + extension). |
+| `/linkverse/reset-password` | Password-recovery form. Handles a recovery session, a `code` in the URL, or requesting a fresh reset email. |
+| `/linkverse/auth/callback` | Supabase email-confirmation / OAuth / recovery redirect. Routes `type=recovery` to `/linkverse/reset-password`. |
+| `/linkverse/checkout/[priceId]` | Paddle Checkout for a given price. |
+| `/linkverse/checkout/success` | Post-checkout thank-you + deep link back to the app (`linkverse://checkout-complete`). |
+| `/linkverse/api/webhook` | Paddle webhook → writes `customers` + `subscriptions` to Supabase (fulfillment). |
+| `/linkverse/dashboard/*` | Subscription & payment management for signed-in users. |
+| `/linkverse/privacy`, `/linkverse/terms`, `/linkverse/refund` | Legal pages (required by Paddle as merchant of record). |
 
 ## Local development
 
@@ -80,28 +84,37 @@ Repository** and select `piyush-malviya-QA/linkverse-website`. Until then, deplo
    so Vercel's certificates don't loop.
 3. **Supabase → Authentication → URL Configuration:**
    - Site URL: `https://geassforge.com`
-   - Redirect URLs (allowlist): `https://geassforge.com/auth/callback`, `https://geassforge.com/reset-password`
-   - Point the password-recovery email redirect at `/auth/callback` (it forwards `type=recovery` to `/reset-password`).
+   - Redirect URLs (allowlist): `https://geassforge.com/linkverse/auth/callback`,
+     `https://geassforge.com/linkverse/reset-password`, `https://geassforge.com/linkverse/auth/confirmed`
+   - Point the password-recovery email redirect at `/linkverse/auth/callback` (it forwards
+     `type=recovery` to `/linkverse/reset-password`).
 4. **Paddle → Developer tools → Notifications:** add a webhook to
-   `https://geassforge.com/api/webhook`, copy the signing secret into
+   `https://geassforge.com/linkverse/api/webhook`, copy the signing secret into
    `PADDLE_NOTIFICATION_WEBHOOK_SECRET` in Vercel, and redeploy. Add the deploy URL to
    Paddle's approved domains. Point both Hosted Checkout redirects at
-   `https://geassforge.com/checkout/success`.
+   `https://geassforge.com/linkverse/checkout/success`.
+
+> **Migrating an existing deployment:** if `/api/webhook` or `/auth/callback` were already
+> configured at the old root paths in Paddle/Supabase, update them to the `/linkverse/*`
+> paths above — the old routes no longer exist once this change ships.
 
 ### App / extension follow-up (separate change, not in this repo)
 
-Update the auth + checkout redirects in the mobile app and extension to the new domain:
+Update the auth + checkout redirects in the mobile app and extension to the new `/linkverse`
+paths:
 
-- `Linkverse/app/auth.tsx` and `extension/src/popup/components/AuthScreen.tsx` — set
-  `emailRedirectTo` to `https://geassforge.com/auth/callback`.
-- `extension/src/shared/paddle.ts` — set the hosted-checkout redirect to
-  `https://geassforge.com/checkout/success`.
+- `Linkverse/utils/websiteUrls.ts`, `Linkverse/utils/paddle.ts` — already updated to
+  `/linkverse/auth/confirmed`, `/linkverse/reset-password`, `/linkverse/auth/handoff` (see that
+  repo's `feat/sync-hardening`-adjacent change).
+- `extension/src/popup/components/AuthScreen.tsx` and `extension/src/shared/paddle.ts` — set
+  `emailRedirectTo` / checkout redirects to `https://geassforge.com/linkverse/auth/confirmed` and
+  `https://geassforge.com/linkverse/checkout/success` respectively (not yet updated — separate repo).
 
 ## Turning on Pro
 
 Pricing currently shows **Free** (live) and **Pro** (Coming soon). When Pro launches, set a
 real price in Paddle and flip `comingSoon: false` for the Pro tier in
-`src/constants/pricing-tier.ts` — the CTA becomes a live `/checkout/{priceId}` link.
+`src/constants/pricing-tier.ts` — the CTA becomes a live `/linkverse/checkout/{priceId}` link.
 
 ## Marketing
 

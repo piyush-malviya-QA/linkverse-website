@@ -9,12 +9,12 @@ const sidebarItems = [
   {
     title: 'Subscriptions',
     icon: <Album className="h-6 w-6" />,
-    href: '/dashboard/subscriptions',
+    href: '/linkverse/dashboard/subscriptions',
   },
   {
     title: 'Payments',
     icon: <CreditCard className="h-6 w-6" />,
-    href: '/dashboard/payments',
+    href: '/linkverse/dashboard/payments',
   },
 ];
 
@@ -25,7 +25,7 @@ export function Sidebar() {
       <div className={'w-full'}>
         {/* The library is a separate root layout, so this is a full page load. */}
         <a
-          href="/dashboard"
+          href="/linkverse/dashboard"
           className="flex items-center text-base gap-3 px-4 py-3 rounded-xxs dashboard-sidebar-items"
         >
           <ArrowLeft className="h-6 w-6" />

@@ -18,7 +18,7 @@ export function SubscriptionPastPaymentsCard({ subscriptionId, transactions }: P
       <CardTitle className="flex justify-between items-center pb-6 border-border border-b flex-wrap">
         <span className={'text-xl font-medium'}>Payments</span>
         <Button asChild={true} size={'sm'} variant={'outline'} className={'text-sm rounded-sm border-border'}>
-          <Link href={`/dashboard/payments/${subscriptionId}`}>View all</Link>
+          <Link href={`/linkverse/dashboard/payments/${subscriptionId}`}>View all</Link>
         </Button>
       </CardTitle>
       <CardContent className={'p-0'}>

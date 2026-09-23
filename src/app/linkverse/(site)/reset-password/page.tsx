@@ -95,7 +95,7 @@ export default function ResetPasswordPage() {
     }
     setSubmitting(true);
     const { error } = await supabase.auth.resetPasswordForEmail(email, {
-      redirectTo: `${window.location.origin}/reset-password`,
+      redirectTo: `${window.location.origin}/linkverse/reset-password`,
     });
     setSubmitting(false);
     if (error) {
@@ -207,7 +207,7 @@ export default function ResetPasswordPage() {
                 <Button variant={'secondary'} className={'w-full'} asChild={true}>
                   <a href={APP_SCHEME}>Open the LinkVerse app</a>
                 </Button>
-                <Link href={'/login'} className={'text-sm text-muted-foreground hover:text-foreground'}>
+                <Link href={'/linkverse/login'} className={'text-sm text-muted-foreground hover:text-foreground'}>
                   Sign in on the web
                 </Link>
               </>

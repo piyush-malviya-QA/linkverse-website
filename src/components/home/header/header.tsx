@@ -12,18 +12,18 @@ export default function Header({ user }: Props) {
     <nav>
       <div className="mx-auto max-w-7xl relative px-[32px] py-[18px] flex items-center justify-between">
         <div className="flex flex-1 items-center justify-start">
-          <Link className="flex items-center" href={'/'}>
+          <Link className="flex items-center" href={'/linkverse'}>
             <Image className="w-auto block" src="/logo.svg" width={150} height={28} alt="LinkVerse" />
           </Link>
         </div>
         <div className="hidden md:flex items-center gap-8 text-sm text-muted-foreground">
-          <Link className="hover:text-foreground" href={'/#features'}>
+          <Link className="hover:text-foreground" href={'/linkverse#features'}>
             Features
           </Link>
-          <Link className="hover:text-foreground" href={'/#how-it-works'}>
+          <Link className="hover:text-foreground" href={'/linkverse#how-it-works'}>
             How it works
           </Link>
-          <Link className="hover:text-foreground" href={'/#pricing'}>
+          <Link className="hover:text-foreground" href={'/linkverse#pricing'}>
             Pricing
           </Link>
         </div>
@@ -31,11 +31,11 @@ export default function Header({ user }: Props) {
           <div className="flex space-x-4">
             {user?.id ? (
               <Button variant={'secondary'} asChild={true}>
-                <Link href={'/dashboard'}>Dashboard</Link>
+                <Link href={'/linkverse/dashboard'}>Dashboard</Link>
               </Button>
             ) : (
               <Button asChild={true} variant={'secondary'}>
-                <Link href={'/login'}>Sign in</Link>
+                <Link href={'/linkverse/login'}>Sign in</Link>
               </Button>
             )}
           </div>

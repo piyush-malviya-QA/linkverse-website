@@ -1,9 +1,17 @@
 import { LoginGradient } from '@/components/gradients/login-gradient';
 import '@/styles/login.css';
 import { LoginCardGradient } from '@/components/gradients/login-card-gradient';
-import { SignupForm } from '@/components/authentication/sign-up-form';
+import { LoginForm } from '@/components/authentication/login-form';
+import { redirect } from 'next/navigation';
+import { createClient } from '@/utils/supabase/server';
 
-export default function SignupPage() {
+export default async function LoginPage() {
+  const supabase = await createClient();
+  const { data } = await supabase.auth.getUser();
+  if (data.user) {
+    redirect('/linkverse/dashboard');
+  }
+
   return (
     <div>
       <LoginGradient />
@@ -14,7 +22,7 @@ export default function SignupPage() {
           }
         >
           <LoginCardGradient />
-          <SignupForm />
+          <LoginForm />
         </div>
         <div
           className={
@@ -22,9 +30,9 @@ export default function SignupPage() {
           }
         >
           <div className={'text-center text-muted-foreground text-sm mt-4 font-medium'}>
-            Already have an account?{' '}
-            <a href={'/login'} className={'text-white'}>
-              Log in
+            Don’t have an account?{' '}
+            <a href={'/linkverse/signup'} className={'text-white'}>
+              Sign up
             </a>
           </div>
         </div>

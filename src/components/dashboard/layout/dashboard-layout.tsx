@@ -17,7 +17,7 @@ export function DashboardLayout({ children }: Props) {
       <div className="hidden border-r md:block relative">
         <div className="flex h-full flex-col gap-2">
           <div className="flex items-center pt-8 pl-6 pb-10">
-            <Link href="/" className="flex items-center gap-2 font-semibold">
+            <Link href="/linkverse" className="flex items-center gap-2 font-semibold">
               <Image src={'/assets/icons/logo/linkverse-icon.svg'} alt={'LinkVerse'} width={41} height={41} />
             </Link>
           </div>
