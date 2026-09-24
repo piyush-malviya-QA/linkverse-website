@@ -1,10 +1,7 @@
 import Link from 'next/link';
 import Image from 'next/image';
 import { Separator } from '@/components/ui/separator';
-
-const CHROME_STORE_URL = 'https://chromewebstore.google.com/';
-const APP_STORE_URL = 'https://apps.apple.com/';
-const PLAY_STORE_URL = 'https://play.google.com/store';
+import { APP_STORE_URL, CHROME_STORE_URL, PLAY_STORE_URL } from '@/constants/links';
 
 export function Footer() {
   return (
@@ -19,11 +16,14 @@ export function Footer() {
         </div>
         <div className={'flex flex-col gap-3'}>
           <span className={'text-sm font-semibold'}>Product</span>
-          <Link className={'text-sm text-muted-foreground hover:text-foreground'} href={'/linkverse#features'}>
+          <Link className={'text-sm text-muted-foreground hover:text-foreground'} href={'/linkverse/features'}>
             Features
           </Link>
-          <Link className={'text-sm text-muted-foreground hover:text-foreground'} href={'/linkverse#how-it-works'}>
+          <Link className={'text-sm text-muted-foreground hover:text-foreground'} href={'/linkverse/how-it-works'}>
             How it works
+          </Link>
+          <Link className={'text-sm text-muted-foreground hover:text-foreground'} href={'/linkverse/security'}>
+            Security &amp; privacy
           </Link>
           <Link className={'text-sm text-muted-foreground hover:text-foreground'} href={'/linkverse#pricing'}>
             Pricing
@@ -31,13 +31,25 @@ export function Footer() {
         </div>
         <div className={'flex flex-col gap-3'}>
           <span className={'text-sm font-semibold'}>Get LinkVerse</span>
-          <Link className={'text-sm text-muted-foreground hover:text-foreground'} href={CHROME_STORE_URL} target={'_blank'}>
+          <Link
+            className={'text-sm text-muted-foreground hover:text-foreground'}
+            href={CHROME_STORE_URL}
+            target={'_blank'}
+          >
             Chrome extension
           </Link>
-          <Link className={'text-sm text-muted-foreground hover:text-foreground'} href={APP_STORE_URL} target={'_blank'}>
+          <Link
+            className={'text-sm text-muted-foreground hover:text-foreground'}
+            href={APP_STORE_URL}
+            target={'_blank'}
+          >
             iOS app
           </Link>
-          <Link className={'text-sm text-muted-foreground hover:text-foreground'} href={PLAY_STORE_URL} target={'_blank'}>
+          <Link
+            className={'text-sm text-muted-foreground hover:text-foreground'}
+            href={PLAY_STORE_URL}
+            target={'_blank'}
+          >
             Android app
           </Link>
         </div>

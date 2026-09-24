@@ -12,13 +12,13 @@ const items: Item[] = [
     icon: <HeartPulse className={'h-6 w-6'} />,
     title: 'Dead-link monitoring',
     description:
-      'LinkVerse checks your saved links in the background and flags the ones that have gone dead or behind a login — so your references stay trustworthy.',
+      'LinkVerse quietly checks your saved links about once a day and alerts you when a page has truly disappeared — no false alarms from login walls or slow servers.',
   },
   {
     icon: <BellRing className={'h-6 w-6'} />,
     title: 'Resurface reminders',
     description:
-      'Saving is only half the battle. Schedule links to come back tomorrow, next week, or next month, and actually rediscover what you meant to read.',
+      'Saving is only half the battle. Pick tomorrow, next week or next month, and LinkVerse brings the link back on a spaced schedule until you mark it done.',
   },
   {
     icon: <RefreshCw className={'h-6 w-6'} />,

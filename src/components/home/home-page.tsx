@@ -8,6 +8,7 @@ import { HeroSection } from '@/components/home/hero-section/hero-section';
 import { Differentiators } from '@/components/home/differentiators';
 import { FeatureGrid } from '@/components/home/feature-grid';
 import { HowItWorks } from '@/components/home/how-it-works';
+import { Highlights } from '@/components/home/highlights';
 import { Platforms } from '@/components/home/platforms';
 import { Pricing } from '@/components/home/pricing/pricing';
 import { Faq } from '@/components/home/faq';
@@ -28,6 +29,7 @@ export function HomePage() {
         <Differentiators />
         <FeatureGrid />
         <HowItWorks />
+        <Highlights />
         <Platforms />
         <div id={'pricing'} className={'scroll-mt-24 mt-28'}>
           <div className={'text-center max-w-2xl mx-auto px-[32px] mb-12'}>

@@ -12,8 +12,8 @@ export function Platforms() {
             <Chrome className={'h-8 w-8 text-[#A78BFA]'} />
             <h3 className={'text-xl font-semibold'}>Browser extension</h3>
             <p className={'text-[15px] leading-6 text-muted-foreground flex-grow'}>
-              Save any tab in a click or with ⌘/Ctrl+Shift+S. Works on Chrome, Edge, Brave, Arc and other
-              Chromium browsers.
+              Save any tab in a click or with ⌘/Ctrl+Shift+S. Works on Chrome, Edge, Brave, Arc and other Chromium
+              browsers.
             </p>
             <Button asChild={true} variant={'secondary'} className={'w-full'}>
               <Link href={CHROME_STORE_URL} target={'_blank'}>
@@ -25,8 +25,8 @@ export function Platforms() {
             <Apple className={'h-8 w-8 text-[#A78BFA]'} />
             <h3 className={'text-xl font-semibold'}>iOS app</h3>
             <p className={'text-[15px] leading-6 text-muted-foreground flex-grow'}>
-              Share to LinkVerse from Safari or any app. Get resurface reminders as notifications, right on your
-              iPhone and iPad.
+              Share to LinkVerse from Safari or any app. Get resurface reminders as notifications, right on your iPhone
+              and iPad.
             </p>
             <Button asChild={true} variant={'outline'} className={'w-full border-border'}>
               <Link href={APP_STORE_URL} target={'_blank'}>
@@ -38,8 +38,8 @@ export function Platforms() {
             <Smartphone className={'h-8 w-8 text-[#A78BFA]'} />
             <h3 className={'text-xl font-semibold'}>Android app</h3>
             <p className={'text-[15px] leading-6 text-muted-foreground flex-grow'}>
-              Save from any app via the share sheet, organize on the go, and keep everything in sync with your
-              other devices.
+              Save from any app via the share sheet, organize on the go, and keep everything in sync with your other
+              devices.
             </p>
             <Button asChild={true} variant={'outline'} className={'w-full border-border'}>
               <Link href={PLAY_STORE_URL} target={'_blank'}>
@@ -48,10 +48,13 @@ export function Platforms() {
             </Button>
           </div>
         </div>
-        <div className={'mt-8 flex items-center justify-center gap-2 text-sm text-muted-foreground'}>
+        <Link
+          href={'/linkverse/security'}
+          className={'mt-8 flex items-center justify-center gap-2 text-sm text-muted-foreground hover:text-foreground'}
+        >
           <ShieldCheck className={'h-4 w-4 text-[#34D399]'} />
           One account. Your links are private to you and isolated by row-level security.
-        </div>
+        </Link>
       </div>
     </section>
   );

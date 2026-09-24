@@ -1,3 +1,5 @@
+import { MoreLink } from '@/components/marketing/primitives';
+
 const steps = [
   {
     step: '01',
@@ -9,7 +11,7 @@ const steps = [
     step: '02',
     title: 'We organize it for you',
     description:
-      'LinkVerse fetches a rich preview, detects the platform, and drops it into your library ready to tag and collect.',
+      'LinkVerse strips trackers, expands short links, skips duplicates, fetches a rich preview and files it into your collection.',
   },
   {
     step: '03',
@@ -43,6 +45,7 @@ export function HowItWorks() {
           </div>
         ))}
       </div>
+      <MoreLink href={'/linkverse/how-it-works'}>See the full walkthrough</MoreLink>
     </section>
   );
 }

@@ -1,5 +1,6 @@
 import { MousePointerClick, Sparkles, FolderTree, Search, Bookmark, Import, Archive, Moon } from 'lucide-react';
 import { ReactNode } from 'react';
+import { MoreLink } from '@/components/marketing/primitives';
 
 interface Feature {
   icon: ReactNode;
@@ -11,7 +12,8 @@ const features: Feature[] = [
   {
     icon: <MousePointerClick className={'h-5 w-5'} />,
     title: 'One-click save',
-    description: 'Save the current page with the toolbar button or ⌘/Ctrl+Shift+S. On mobile, share to LinkVerse from any app.',
+    description:
+      'Save the current page with the toolbar button or ⌘/Ctrl+Shift+S. On mobile, share to LinkVerse from any app.',
   },
   {
     icon: <Sparkles className={'h-5 w-5'} />,
@@ -26,7 +28,7 @@ const features: Feature[] = [
   {
     icon: <Search className={'h-5 w-5'} />,
     title: 'Full-text search',
-    description: 'Search across titles, descriptions, domains, URLs and tags. Filter by collection, tag or site.',
+    description: 'Results as you type across titles, URLs, domains and tags. Filter by collection, tag or site.',
   },
   {
     icon: <Bookmark className={'h-5 w-5'} />,
@@ -36,7 +38,8 @@ const features: Feature[] = [
   {
     icon: <Import className={'h-5 w-5'} />,
     title: 'Import your bookmarks',
-    description: 'Bring your existing bookmarks from Chrome, Firefox or Safari in a single import.',
+    description:
+      'Bring bookmarks from Chrome, Firefox, Safari, Brave, Pocket, Raindrop or Instapaper in a single import.',
   },
   {
     icon: <Archive className={'h-5 w-5'} />,
@@ -76,6 +79,7 @@ export function FeatureGrid() {
           </div>
         ))}
       </div>
+      <MoreLink href={'/linkverse/features'}>Explore every feature</MoreLink>
     </section>
   );
 }

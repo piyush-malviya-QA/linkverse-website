@@ -17,11 +17,14 @@ export default function Header({ user }: Props) {
           </Link>
         </div>
         <div className="hidden md:flex items-center gap-8 text-sm text-muted-foreground">
-          <Link className="hover:text-foreground" href={'/linkverse#features'}>
+          <Link className="hover:text-foreground" href={'/linkverse/features'}>
             Features
           </Link>
-          <Link className="hover:text-foreground" href={'/linkverse#how-it-works'}>
+          <Link className="hover:text-foreground" href={'/linkverse/how-it-works'}>
             How it works
+          </Link>
+          <Link className="hover:text-foreground" href={'/linkverse/security'}>
+            Security
           </Link>
           <Link className="hover:text-foreground" href={'/linkverse#pricing'}>
             Pricing
