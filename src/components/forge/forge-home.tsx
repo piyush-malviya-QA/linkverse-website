@@ -206,12 +206,8 @@ export function ForgeHome() {
                 use, and made to outlast the open tab.
               </p>
               <div className="hero-actions">
-                <a href="#products" className="btn btn--ember">
-                  See what we&apos;ve forged
-                  <ArrowUpRight size={18} />
-                </a>
                 <Link href="/linkverse" className="btn btn--ghost">
-                  Open LinkVerse
+                  Meet LinkVerse
                 </Link>
                 <Link href="/paisa" className="btn btn--ghost">
                   Meet Paisa
