@@ -12,9 +12,11 @@ export default function PrivacyPage() {
   return (
     <LegalShell title={'Privacy Policy'} updated={'September 24, 2026'}>
       <p>
-        This Privacy Policy explains how LinkVerse (“we”, “us”), a GeassForge product, collects, uses, and protects your
-        information when you use the LinkVerse browser extension, Android app, and website (together, the “Service”). By
-        using the Service you agree to this policy.
+        This Privacy Policy explains how LinkVerse (“we”, “us”) collects, uses, and protects your information when you
+        use the LinkVerse browser extension, Android app, and website (together, the “Service”). LinkVerse is built and
+        operated by an independent developer trading as GeassForge — not a registered company — and this policy
+        applies to that individual acting as the operator of the Service. By using the Service you agree to this
+        policy.
       </p>
 
       <h2>Where your links are stored: Free and Pro</h2>
@@ -119,6 +121,12 @@ export default function PrivacyPage() {
       <h2>Contact</h2>
       <p>
         Questions about this policy? Email us at <a href={`mailto:${SUPPORT_EMAIL}`}>{SUPPORT_EMAIL}</a>.
+      </p>
+      <p>
+        <strong>Grievance Officer (India).</strong> If you are in India, the individual developer behind LinkVerse
+        acts as Grievance Officer under the Digital Personal Data Protection Act, 2023 for any complaint about how
+        your personal data is handled. Reach them at the email above; grievances are acknowledged and addressed
+        within the timelines the Act requires.
       </p>
     </LegalShell>
   );

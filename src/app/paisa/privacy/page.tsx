@@ -30,8 +30,9 @@ export default function PaisaPrivacyPage() {
   return (
     <PaisaLegal title={'Privacy Policy'} updated={'September 24, 2026'}>
       <p>
-        This Privacy Policy explains how the Paisa Android app (“Paisa”, “the app”), made by GeassForge (“we”, “us”),
-        handles your information. It applies to the app.
+        This Privacy Policy explains how the Paisa Android app (“Paisa”, “the app”) handles your information. Paisa
+        is built and operated by an independent developer trading as GeassForge — not a registered company —
+        referred to as “we” or “us” in this policy. It applies to the app.
       </p>
 
       <h2>The short version</h2>
@@ -196,6 +197,12 @@ export default function PaisaPrivacyPage() {
       <p>
         Questions about this policy? Use the <Link href={'/contact?app=paisa'}>contact form</Link> or email us at{' '}
         <a href={`mailto:${SUPPORT_EMAIL}`}>{SUPPORT_EMAIL}</a>.
+      </p>
+      <p>
+        <strong>Grievance Officer (India).</strong> If you are in India, the individual developer behind Paisa acts
+        as Grievance Officer under the Digital Personal Data Protection Act, 2023 for any complaint about how your
+        personal data is handled. Reach them at the email above; grievances are acknowledged and addressed within
+        the timelines the Act requires.
       </p>
     </PaisaLegal>
   );
