@@ -64,7 +64,7 @@ export function AccountMenu({ user, theme, onTheme, onSettings, onShortcuts, onO
           <MenuItem icon={<Settings size={14} />} shortcut="," onSelect={() => { close(); onSettings() }}>Settings</MenuItem>
           <MenuItem icon={<Keyboard size={14} />} shortcut="?" onSelect={() => { close(); onShortcuts() }}>Keyboard shortcuts</MenuItem>
           {/* Web: billing lives on the website's own subscription pages. */}
-          <MenuItem icon={<CreditCard size={14} />} onSelect={() => { close(); window.location.assign('/dashboard/subscriptions') }}>Billing</MenuItem>
+          <MenuItem icon={<CreditCard size={14} />} onSelect={() => { close(); window.location.assign('/linkverse/dashboard/subscriptions') }}>Billing</MenuItem>
           <MenuSeparator />
           <MenuLabel>Appearance</MenuLabel>
           <div className="grid grid-cols-3 gap-1 px-1 pb-1" role="radiogroup" aria-label="Theme">

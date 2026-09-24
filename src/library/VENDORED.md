@@ -15,7 +15,7 @@ The folders mirror `extension/src/`, so relative imports resolve without changes
 | `popup/`, `shared/`, `types/`, `styles/tokens.ts`, `background/sync/contract.ts` | Copied from the extension |
 | `styles/tokens.css` | The extension's `globals.css` without the `@tailwind` directives |
 | `styles/library.css` | Tailwind v4 port of `extension/tailwind.config.js`. Loaded only by the `(library)` root layout |
-| `web/` | Website-only code: `backend.ts` answers the extension's message protocol from Supabase, `mutations.ts` holds `db.ts`'s record transforms, and `LibraryRoot`/`LibraryClient` are the entry point |
+| `web/` | Website-only code: `backend.ts` answers the extension's message protocol from Supabase, `mutations.ts` holds `db.ts`'s record transforms, `syncAccess.ts` and `SyncGate.tsx` gate the library on Pro plus storage consent, and `LibraryRoot`/`LibraryClient` are the entry point |
 | `.upstream/` | The last-seen upstream copy of each web-owned file, used for diffing only (excluded from tsc) |
 
 ## Web-owned files (never overwritten)
@@ -33,7 +33,7 @@ When the extension changes one of these, the vendor script prints the upstream d
 | `popup/components/Brand.tsx` | Logo served from `/public/library-logo-128.png` |
 | `popup/components/ProxiedImage.tsx` | No service-worker image proxy |
 | `popup/components/AccountMenu.tsx` | Adds a "Billing" item |
-| `popup/components/settings/AccountSettings.tsx` | Plan status from `get_my_subscription`; Get Pro goes to `/pricing`; billing links |
+| `popup/components/settings/AccountSettings.tsx` | Plan and sync state from `web/syncAccess.ts` (`get_sync_access`); Get Pro goes to `/linkverse/pricing`; billing links |
 | `popup/components/settings/GeneralSettings.tsx` | Extension-only settings removed |
 | `background/analyze.ts`, `background/db.ts` | Type-only stubs |
 | `shared/supabase.ts` | The website's cookie-session browser client |
