@@ -51,11 +51,6 @@ export function Pricing() {
                     <Image src={tier.icon} height={40} width={40} alt={tier.name} />
                     <p className={'text-[20px] leading-[30px] font-semibold'}>{tier.name}</p>
                   </div>
-                  {tier.featured && (
-                    <div className={'flex items-center px-3 py-1 rounded-md border border-border text-[13px]'}>
-                      Popular
-                    </div>
-                  )}
                 </div>
                 <div className={'flex flex-col'}>
                   <div className={'text-[52px] leading-[60px] tracking-[-1.2px] font-medium'}>{displayPrice}</div>
@@ -84,7 +79,7 @@ export function Pricing() {
               <ul className={'px-8 pb-8 flex flex-col gap-4'}>
                 {tier.features.map((feature) => (
                   <li key={feature} className="flex gap-x-3">
-                    <CircleCheck className={'h-6 w-6 text-[#A78BFA]'} />
+                    <CircleCheck className={'h-6 w-6 shrink-0 text-[#A78BFA]'} />
                     <span className={'text-[15px]'}>{feature}</span>
                   </li>
                 ))}
@@ -93,6 +88,9 @@ export function Pricing() {
           );
         })}
       </div>
+      <p className={'mt-6 text-center text-sm text-muted-foreground'}>
+        Available now as a Chrome extension. The Android app is in testing, and the iOS app is coming later.
+      </p>
       <div
         role={'note'}
         className={
