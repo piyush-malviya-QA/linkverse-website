@@ -1,4 +1,4 @@
-# LinkVerse Website (geassforge.com)
+# Geassforge Website (geassforge.com)
 
 Marketing site + billing/auth pages for LinkVerse, built on the
 [PaddleHQ Next.js starter kit](https://github.com/PaddleHQ/paddle-nextjs-starter-kit)
