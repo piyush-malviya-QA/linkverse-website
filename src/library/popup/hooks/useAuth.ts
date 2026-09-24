@@ -38,5 +38,5 @@ export function signOutThisDevice(): void {
   // Local scope: sign out only this browser. Default ('global') revokes every
   // device, logging the user out of mobile too.
   // Web: leave the library once the cookie session is cleared.
-  supabase.auth.signOut({ scope: 'local' }).finally(() => { window.location.assign('/login') })
+  supabase.auth.signOut({ scope: 'local' }).finally(() => { window.location.assign('/linkverse/login') })
 }

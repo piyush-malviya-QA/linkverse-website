@@ -9,12 +9,18 @@
 //           so a lost LWW race adopts the winning version, like the extension
 //
 // Nothing is persisted locally; a page load pulls the library again.
+//
+// Sync is Pro-only and needs the storage consent (web/syncAccess.ts). Neither
+// RPC is called unless canSync(); a 42501 from the server mid-session means
+// access changed, so the cache is dropped and access re-checked, which swaps
+// the library for the Pro or consent screen.
 import type { Link, Collection } from '../types/interfaces'
 import type { SWMessage, SWResponse } from '../shared/messages'
 import {
   EPOCH, SYNC_PAGE, advanceCursor, chunk, defaultCollectionRecords, remoteWins, type PullCursor,
 } from '../background/sync/contract'
 import { supabase } from '../shared/supabase'
+import { SYNC_DENIED_CODE, canSync, onSyncAccessChange, refreshSyncAccess } from './syncAccess'
 import {
   applyPatch, deleteTagIn, prepareImport, renameTagIn, revive, tombstone, unfileLinks,
 } from './mutations'
@@ -51,6 +57,26 @@ let pulling: Promise<void> | null = null
 
 const now = () => new Date(Date.now() + state.skewMs).toISOString()
 
+// Access withdrawn (plan lapsed, server copy deleted): forget what was pulled.
+onSyncAccessChange(() => { if (!canSync() && state.loaded) reset(state.userId) })
+
+const SYNC_OFF = 'Sync is off for this account.'
+
+/** sync_pull / sync_push, only while the account may sync. */
+async function syncRpc<T>(fn: 'sync_pull' | 'sync_push', args: Record<string, unknown>): Promise<T> {
+  if (!canSync()) throw new Error(SYNC_OFF)
+  const { data, error } = await supabase.rpc(fn, args)
+  if (error) {
+    if (error.code === SYNC_DENIED_CODE) {
+      reset(state.userId)
+      void refreshSyncAccess()
+      throw new Error(SYNC_OFF)
+    }
+    throw new Error(error.message)
+  }
+  return data as T
+}
+
 function reset(userId: string | null) {
   state.userId = userId
   state.links = new Map()
@@ -77,10 +103,8 @@ function applyRows(table: Table, rows: RemoteRow[]) {
 async function pullOnce(): Promise<void> {
   for (;;) {
     const t0 = Date.now()
-    const { data, error } = await supabase.rpc('sync_pull', { p_cursor: state.cursor, p_limit: SYNC_PAGE })
+    const page = await syncRpc<PullPage>('sync_pull', { p_cursor: state.cursor, p_limit: SYNC_PAGE })
     const t1 = Date.now()
-    if (error) throw new Error(error.message)
-    const page = data as PullPage
     const serverMs = Date.parse(page.server_now)
     if (!isNaN(serverMs)) state.skewMs = serverMs - (t0 + t1) / 2
     applyRows('links', page.links)
@@ -122,9 +146,8 @@ async function push(table: Table, records: (Link | Collection)[]): Promise<void>
       deleted_at: rec.deletedAt ?? null,
       edited_at: rec.updatedAt ?? rec.createdAt,
     }))
-    const { data, error } = await supabase.rpc('sync_push', { p_table: table, p_rows: rows })
-    if (error) throw new Error(error.message)
-    applyRows(table, (data ?? []) as RemoteRow[])
+    const data = await syncRpc<RemoteRow[] | null>('sync_push', { p_table: table, p_rows: rows })
+    applyRows(table, data ?? [])
   }
 }
 
