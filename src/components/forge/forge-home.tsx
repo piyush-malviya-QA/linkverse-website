@@ -62,7 +62,7 @@ const PROCESS = [
 const LINKVERSE_FEATURES = [
   { icon: HeartPulse, label: 'Dead-link monitoring' },
   { icon: BellRing, label: 'Resurface reminders' },
-  { icon: RefreshCw, label: 'Real-time cross-device sync' },
+  { icon: RefreshCw, label: 'Cross-device sync with Pro' },
 ];
 
 const PAISA_FEATURES = [
@@ -276,7 +276,7 @@ export function ForgeHome() {
                       </li>
                     ))}
                   </ul>
-                  <p className="product-platforms">Chrome extension · iOS · Android · Web</p>
+                  <p className="product-platforms">Chrome extension · Android (testing) · iOS coming later</p>
                   <span className="product-cta">
                     Explore LinkVerse <ArrowUpRight size={18} />
                   </span>

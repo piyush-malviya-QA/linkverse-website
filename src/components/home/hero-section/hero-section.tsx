@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
-import { Chrome, Apple, Smartphone } from 'lucide-react';
-import { APP_STORE_URL, CHROME_STORE_URL, PLAY_STORE_URL } from '@/constants/links';
+import { Chrome, Smartphone } from 'lucide-react';
+import { ANDROID_BETA_URL, CHROME_STORE_URL } from '@/constants/links';
 
 export function HeroSection() {
   return (
@@ -12,7 +12,7 @@ export function HeroSection() {
         }
       >
         <span className={'h-2 w-2 rounded-full bg-[#34D399]'} />
-        Browser extension + iOS &amp; Android apps, synced in real time
+        Browser extension · Android app in testing · iOS coming later
       </div>
       <h1
         className={
@@ -24,7 +24,7 @@ export function HeroSection() {
       <p className={'mt-6 text-[18px] leading-[28px] md:text-[20px] md:leading-[32px] text-muted-foreground max-w-2xl'}>
         Save any page in one click. LinkVerse keeps every link organized, searchable, and{' '}
         <span className={'text-foreground'}>always alive</span> — with dead-link monitoring, resurface reminders, and
-        sync across all your devices.
+        sync across all your devices on Pro.
       </p>
       <div className={'mt-10 flex flex-col sm:flex-row gap-4 items-center'}>
         <Button asChild={true} variant={'secondary'} className={'h-12 px-6 text-base'}>
@@ -33,22 +33,14 @@ export function HeroSection() {
             Add to Chrome
           </Link>
         </Button>
-        <div className={'flex gap-3'}>
-          <Button asChild={true} variant={'outline'} className={'h-12 px-5 text-base border-border'}>
-            <Link href={APP_STORE_URL} target={'_blank'}>
-              <Apple className={'mr-2 h-5 w-5'} />
-              App Store
-            </Link>
-          </Button>
-          <Button asChild={true} variant={'outline'} className={'h-12 px-5 text-base border-border'}>
-            <Link href={PLAY_STORE_URL} target={'_blank'}>
-              <Smartphone className={'mr-2 h-5 w-5'} />
-              Google Play
-            </Link>
-          </Button>
-        </div>
+        <Button asChild={true} variant={'outline'} className={'h-12 px-5 text-base border-border'}>
+          <a href={ANDROID_BETA_URL}>
+            <Smartphone className={'mr-2 h-5 w-5'} />
+            Join the Android test
+          </a>
+        </Button>
       </div>
-      <p className={'mt-6 text-sm text-muted-foreground'}>Free to start · No credit card required</p>
+      <p className={'mt-6 text-sm text-muted-foreground'}>Free plan keeps your links on your device · Pro adds sync</p>
     </section>
   );
 }

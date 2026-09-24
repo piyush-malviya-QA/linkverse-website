@@ -1,8 +1,6 @@
 'use client';
 
 import { ReactNode } from 'react';
-import { createClient } from '@/utils/supabase/client';
-import { useUserInfo } from '@/hooks/useUserInfo';
 import '../../styles/home-page.css';
 import Header from '@/components/home/header/header';
 import { HomePageBackground } from '@/components/gradients/home-page-background';
@@ -16,13 +14,10 @@ interface Props {
 // Shared chrome for LinkVerse marketing pages: the same background, header,
 // CTA band and footer as the landing page.
 export function SiteShell({ children }: Props) {
-  const supabase = createClient();
-  const { user } = useUserInfo(supabase);
-
   return (
     <div>
       <HomePageBackground />
-      <Header user={user} />
+      <Header />
       {children}
       <CtaBand />
       <Footer />

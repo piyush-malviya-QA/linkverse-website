@@ -28,7 +28,7 @@ const account = [
   {
     icon: <ShieldCheck className={'h-5 w-5'} />,
     title: 'Your links are yours alone',
-    body: 'Every link and collection in the cloud is locked to your account with database row-level security. Only your account can read or change them.',
+    body: 'On Pro, every link and collection stored on our servers is locked to your account with database row-level security. Only your account can read or change them. On Free, nothing is stored on our servers at all.',
   },
   {
     icon: <KeyRound className={'h-5 w-5'} />,
@@ -38,7 +38,7 @@ const account = [
   {
     icon: <Lock className={'h-5 w-5'} />,
     title: 'Sign-in kept in secure storage',
-    body: 'On your phone, your session is kept in the system’s secure storage — the iOS Keychain or Android Keystore — not in plain app files.',
+    body: 'On your phone, your session is kept in the system’s secure storage — the Android Keystore — not in plain app files.',
   },
   {
     icon: <MonitorSmartphone className={'h-5 w-5'} />,
@@ -70,8 +70,8 @@ const links = [
   },
   {
     icon: <UserX className={'h-5 w-5'} />,
-    title: 'Use it without an account',
-    body: 'Skip sign-up and everything stays on your device. Nothing is uploaded until you choose to create an account.',
+    title: 'Free stays on your device',
+    body: 'On Free, everything you save stays on your device and is never uploaded to our servers. Your links are only uploaded if you subscribe to Pro, which needs them on our servers to sync.',
   },
   {
     icon: <Bug className={'h-5 w-5'} />,
@@ -130,8 +130,12 @@ export default function SecurityPage() {
           <div className={'mt-10 grid grid-cols-1 md:grid-cols-2 gap-4 max-w-5xl mx-auto'}>
             {[
               [
+                'Where are my links stored?',
+                'On Free, only on your device — nothing is sent to our servers, so there is no sync. When you subscribe to Pro, your links, collections, tags and reminder progress are stored on our servers so they can sync across your devices.',
+              ],
+              [
                 'Is my library end-to-end encrypted?',
-                'No. Your links are private to your account and protected in transit and by per-account access rules, but our servers can process them — that’s how previews, sync and the web library work.',
+                'No. On Free there is nothing on our servers to encrypt — your links stay on your device. On Pro, your links are private to your account and protected in transit and by per-account access rules, but our servers can process them — that’s how sync and the web library work.',
               ],
               [
                 'Where is data kept on my phone?',
@@ -143,7 +147,7 @@ export default function SecurityPage() {
               ],
               [
                 'What happens when I delete a link?',
-                'It’s removed from every device you’re signed in on. To delete your whole account and data, email us and we’ll take care of it.',
+                'On Free, it’s removed from your device. On Pro, it’s removed from our servers and every device you’re signed in on. To delete your whole account and data, email us and we’ll take care of it.',
               ],
               ['What does signing out do?', 'It signs out that one device. Use Active sessions to sign out others.'],
               [

@@ -31,7 +31,8 @@ export const PricingTier: Tier[] = [
     icon: '/assets/icons/price-tiers/free-icon.svg',
     price: '$0',
     priceSuffix: 'forever',
-    description: 'Everything you need to capture, organize and rediscover your links across every device.',
+    description:
+      'Everything you need to capture, organize and rediscover your links. Your links are stored only on your device — nothing is sent to our servers.',
     features: [
       'Unlimited saved links',
       'One-click save + mobile share sheet',
@@ -39,8 +40,8 @@ export const PricingTier: Tier[] = [
       'Collections, tags & full-text search',
       'Dead-link monitoring',
       'Resurface reminders',
-      'Cross-device sync',
       'Import from Chrome, Firefox & Safari',
+      'Stored on your device only — no sync',
     ],
     featured: false,
     priceId: '',
@@ -56,10 +57,12 @@ export const PricingTier: Tier[] = [
     icon: '/assets/icons/price-tiers/pro-icon.svg',
     price: '$0',
     priceSuffix: 'forever',
-    description: 'Power features for heavy savers.',
+    description:
+      'Everything in Free, plus sync. Your links are stored on our servers so they can follow you to every device.',
     features: [
       'Everything in Free',
-      'Higher sync limits',
+      'Real-time sync across the extension, app and web',
+      'Web library in any browser',
       'Priority link enrichment',
       'Advanced automation & reminders',
       'Priority support',

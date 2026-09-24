@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
-import { Chrome } from 'lucide-react';
-import { APP_STORE_URL, CHROME_STORE_URL, PLAY_STORE_URL } from '@/constants/links';
+import { Chrome, Smartphone } from 'lucide-react';
+import { ANDROID_BETA_URL, CHROME_STORE_URL } from '@/constants/links';
 
 export function CtaBand() {
   return (
@@ -15,7 +15,8 @@ export function CtaBand() {
           Start building your link universe today
         </h2>
         <p className={'mt-4 text-[17px] leading-7 text-muted-foreground max-w-xl mx-auto'}>
-          Free to start, no credit card required. Add the extension and get the app — they sync automatically.
+          Free to start, no credit card required — your links stay on your device. Go Pro when you want them synced
+          between the extension and the app.
         </p>
         <div className={'mt-8 flex flex-col sm:flex-row gap-4 items-center justify-center'}>
           <Button asChild={true} variant={'secondary'} className={'h-12 px-6 text-base'}>
@@ -24,18 +25,12 @@ export function CtaBand() {
               Add to Chrome
             </Link>
           </Button>
-          <div className={'flex gap-3'}>
-            <Button asChild={true} variant={'outline'} className={'h-12 px-5 text-base border-border'}>
-              <Link href={APP_STORE_URL} target={'_blank'}>
-                App Store
-              </Link>
-            </Button>
-            <Button asChild={true} variant={'outline'} className={'h-12 px-5 text-base border-border'}>
-              <Link href={PLAY_STORE_URL} target={'_blank'}>
-                Google Play
-              </Link>
-            </Button>
-          </div>
+          <Button asChild={true} variant={'outline'} className={'h-12 px-5 text-base border-border'}>
+            <a href={ANDROID_BETA_URL}>
+              <Smartphone className={'mr-2 h-5 w-5'} />
+              Join the Android test
+            </a>
+          </Button>
         </div>
       </div>
     </section>

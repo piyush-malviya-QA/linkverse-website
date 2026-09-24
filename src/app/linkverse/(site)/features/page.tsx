@@ -30,7 +30,7 @@ import { PageHero, SubNav, SectionHeading, IconCard, Panel, Chip, MoreLink } fro
 export const metadata: Metadata = {
   title: 'Features — LinkVerse',
   description:
-    'Every LinkVerse feature: save from any app, automatic link cleaning and rich previews, collections, tags, full-text search, spaced resurface reminders, dead-link monitoring and real-time sync.',
+    'Every LinkVerse feature: save from any app, automatic link cleaning and rich previews, collections, tags, full-text search, spaced resurface reminders, dead-link monitoring, and real-time sync on Pro.',
 };
 
 const groups = [
@@ -58,7 +58,7 @@ const groups = [
       {
         icon: <WifiOff className={'h-5 w-5'} />,
         title: 'Works offline',
-        body: 'Saving never waits for the network. Links are stored on your device first and sync the moment you’re back online.',
+        body: 'Saving never waits for the network. Links are stored on your device first; on Pro they sync the moment you’re back online.',
       },
     ],
   },
@@ -148,29 +148,30 @@ const groups = [
   },
   {
     id: 'everywhere',
-    eyebrow: 'Everywhere',
+    eyebrow: 'Everywhere, with Pro',
     title: 'Your library, on every device',
-    intro: 'One account connects your phones, your browser and the web library.',
+    intro:
+      'On Free, your links live only on the device you saved them on. Pro stores them on our servers and connects your phone, your browser and the web library.',
     items: [
       {
         icon: <RefreshCw className={'h-5 w-5'} />,
-        title: 'Real-time sync',
+        title: 'Real-time sync (Pro)',
         body: 'Save on your phone and it appears on your other devices within seconds. Pins, tags, collections and reminder progress all follow you.',
       },
       {
         icon: <Globe className={'h-5 w-5'} />,
-        title: 'Web library',
+        title: 'Web library (Pro)',
         body: 'Sign in on the web to browse, edit and bulk-manage your whole library — with list and grid views, a command palette and keyboard shortcuts.',
       },
       {
         icon: <MonitorSmartphone className={'h-5 w-5'} />,
-        title: 'Sessions & sync status',
+        title: 'Sessions & sync status (Pro)',
         body: 'See every signed-in device and how recently each one synced. Sign out a lost phone remotely.',
       },
       {
         icon: <UserX className={'h-5 w-5'} />,
-        title: 'No account needed to start',
-        body: 'Use every feature locally without signing up. When you create an account, everything you saved comes with you.',
+        title: 'Free stays on your device',
+        body: 'Use LinkVerse without signing up. On Free nothing you save is sent to our servers. Upgrade to Pro and everything you saved comes with you.',
       },
     ],
   },

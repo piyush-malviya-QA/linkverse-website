@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
 import { Chrome, Apple, Smartphone, ShieldCheck } from 'lucide-react';
-import { APP_STORE_URL, CHROME_STORE_URL, PLAY_STORE_URL } from '@/constants/links';
+import { ANDROID_BETA_URL, CHROME_STORE_URL } from '@/constants/links';
 
 export function Platforms() {
   return (
@@ -25,26 +25,22 @@ export function Platforms() {
             <Apple className={'h-8 w-8 text-[#A78BFA]'} />
             <h3 className={'text-xl font-semibold'}>iOS app</h3>
             <p className={'text-[15px] leading-6 text-muted-foreground flex-grow'}>
-              Share to LinkVerse from Safari or any app. Get resurface reminders as notifications, right on your iPhone
-              and iPad.
+              The iPhone and iPad app is still to come. Android comes first; we&apos;ll announce iOS here when it&apos;s
+              ready.
             </p>
-            <Button asChild={true} variant={'outline'} className={'w-full border-border'}>
-              <Link href={APP_STORE_URL} target={'_blank'}>
-                Download on the App Store
-              </Link>
+            <Button variant={'outline'} className={'w-full border-border'} disabled={true}>
+              Coming later
             </Button>
           </div>
           <div className={'rounded-2xl border border-border bg-background/40 p-8 flex flex-col gap-4'}>
             <Smartphone className={'h-8 w-8 text-[#A78BFA]'} />
             <h3 className={'text-xl font-semibold'}>Android app</h3>
             <p className={'text-[15px] leading-6 text-muted-foreground flex-grow'}>
-              Save from any app via the share sheet, organize on the go, and keep everything in sync with your other
-              devices.
+              Save from any app via the share sheet and organize on the go. The app is in testing and not on Google Play
+              yet — ask to join the test.
             </p>
             <Button asChild={true} variant={'outline'} className={'w-full border-border'}>
-              <Link href={PLAY_STORE_URL} target={'_blank'}>
-                Get it on Google Play
-              </Link>
+              <a href={ANDROID_BETA_URL}>Join the Android test</a>
             </Button>
           </div>
         </div>
@@ -53,7 +49,7 @@ export function Platforms() {
           className={'mt-8 flex items-center justify-center gap-2 text-sm text-muted-foreground hover:text-foreground'}
         >
           <ShieldCheck className={'h-4 w-4 text-[#34D399]'} />
-          One account. Your links are private to you and isolated by row-level security.
+          Free: your links never leave your device. Pro: synced to your account and isolated by row-level security.
         </Link>
       </div>
     </section>
