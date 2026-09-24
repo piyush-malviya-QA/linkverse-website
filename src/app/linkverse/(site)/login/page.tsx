@@ -4,6 +4,7 @@ import { LoginCardGradient } from '@/components/gradients/login-card-gradient';
 import { LoginForm } from '@/components/authentication/login-form';
 import { redirect } from 'next/navigation';
 import { createClient } from '@/utils/supabase/server';
+import Header from '@/components/home/header/header';
 
 export default async function LoginPage() {
   const supabase = await createClient();
@@ -15,6 +16,7 @@ export default async function LoginPage() {
   return (
     <div>
       <LoginGradient />
+      <Header />
       <div className={'flex flex-col'}>
         <div
           className={
