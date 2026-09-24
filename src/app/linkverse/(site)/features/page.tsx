@@ -1,3 +1,4 @@
+import type { Metadata } from 'next';
 import {
   Share2,
   ClipboardPaste,
@@ -23,7 +24,14 @@ import {
   Moon,
   Bug,
 } from 'lucide-react';
-import { SubNav, SectionHeading, IconCard, Panel, Chip } from '@/components/marketing/primitives';
+import { SiteShell } from '@/components/marketing/site-shell';
+import { PageHero, SubNav, SectionHeading, IconCard, Panel, Chip, MoreLink } from '@/components/marketing/primitives';
+
+export const metadata: Metadata = {
+  title: 'Features — LinkVerse',
+  description:
+    'Every LinkVerse feature: save from any app, automatic link cleaning and rich previews, collections, tags, full-text search, spaced resurface reminders, dead-link monitoring and real-time sync.',
+};
 
 const groups = [
   {
@@ -230,36 +238,35 @@ const labelledPlatforms = [
   'Discord',
 ];
 
-export function FeaturesSection() {
+export default function FeaturesPage() {
   return (
-    <section id={'features'} className={'mx-auto max-w-7xl px-[32px] mt-28 scroll-mt-24'}>
-      <SectionHeading eyebrow={'Features'} title={'Everything you need to tame your links'}>
+    <SiteShell>
+      <PageHero pill={'Everything LinkVerse can do'} title={'Features built for people who save a lot of links.'}>
         From the moment you tap Share to the day you finally read it, LinkVerse handles the whole life of a link.
-      </SectionHeading>
+      </PageHero>
       <SubNav items={groups.map((g) => ({ href: `#${g.id}`, label: g.eyebrow }))} />
 
       {groups.map((group) => (
-        <div key={group.id} id={group.id} className={'mt-16 scroll-mt-24'}>
-          <div className={'flex flex-col gap-1'}>
-            <span className={'text-sm font-semibold tracking-widest uppercase text-[#A78BFA]'}>{group.eyebrow}</span>
-            <h3 className={'text-2xl font-semibold'}>{group.title}</h3>
-            <p className={'text-[15px] leading-6 text-muted-foreground'}>{group.intro}</p>
-          </div>
-          <div className={'mt-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6'}>
+        <section key={group.id} className={'mx-auto max-w-7xl px-[32px] mt-24'}>
+          <SectionHeading id={group.id} eyebrow={group.eyebrow} title={group.title}>
+            {group.intro}
+          </SectionHeading>
+          <div className={'mt-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6'}>
             {group.items.map((item) => (
               <IconCard key={item.title} icon={item.icon} title={item.title}>
                 {item.body}
               </IconCard>
             ))}
           </div>
-        </div>
+        </section>
       ))}
 
-      <div className={'mt-20 grid grid-cols-1 lg:grid-cols-2 gap-6'}>
+      <section className={'mx-auto max-w-7xl px-[32px] mt-28'}>
         <Panel>
-          <h3 className={'text-xl font-semibold'}>Clean links, before and after</h3>
-          <p className={'mt-2 text-sm text-muted-foreground'}>What you share vs. what LinkVerse saves.</p>
-          <div className={'mt-6 flex flex-col gap-4'}>
+          <SectionHeading eyebrow={'Clean links'} title={'Before and after'}>
+            What you share vs. what LinkVerse saves.
+          </SectionHeading>
+          <div className={'mt-10 grid grid-cols-1 md:grid-cols-2 gap-4 max-w-4xl mx-auto'}>
             {[
               ['https://youtu.be/dQw4w9WgXcQ?si=Xy12abC', 'https://www.youtube.com/watch?v=dQw4w9WgXcQ'],
               [
@@ -280,19 +287,23 @@ export function FeaturesSection() {
             ))}
           </div>
         </Panel>
-        <Panel>
-          <h3 className={'text-xl font-semibold'}>Recognises the places you save from</h3>
-          <p className={'mt-2 text-sm text-muted-foreground'}>
-            Rich embed data from these platforms, and smart labels for many more.
-          </p>
-          <div className={'mt-6 flex flex-wrap gap-2'}>
-            {[...oembedPlatforms, ...labelledPlatforms].map((p) => (
-              <Chip key={p}>{p}</Chip>
-            ))}
-            <Chip>+ many more</Chip>
-          </div>
-        </Panel>
-      </div>
-    </section>
+      </section>
+
+      <section className={'mx-auto max-w-7xl px-[32px] mt-28'}>
+        <SectionHeading eyebrow={'Platforms'} title={'Recognises the places you save from'}>
+          Rich embed data from the platforms below, and smart labels for many more.
+        </SectionHeading>
+        <div className={'mt-10 flex flex-wrap justify-center gap-2 max-w-4xl mx-auto'}>
+          {oembedPlatforms.map((p) => (
+            <Chip key={p}>{p}</Chip>
+          ))}
+          {labelledPlatforms.map((p) => (
+            <Chip key={p}>{p}</Chip>
+          ))}
+          <Chip>+ many more</Chip>
+        </div>
+        <MoreLink href={'/linkverse/how-it-works'}>See how it all works</MoreLink>
+      </section>
+    </SiteShell>
   );
 }

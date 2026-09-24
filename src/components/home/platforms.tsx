@@ -49,7 +49,7 @@ export function Platforms() {
           </div>
         </div>
         <Link
-          href={'/linkverse#security'}
+          href={'/linkverse/security'}
           className={'mt-8 flex items-center justify-center gap-2 text-sm text-muted-foreground hover:text-foreground'}
         >
           <ShieldCheck className={'h-4 w-4 text-[#34D399]'} />

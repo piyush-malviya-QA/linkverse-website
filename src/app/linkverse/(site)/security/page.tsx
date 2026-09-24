@@ -1,3 +1,4 @@
+import type { Metadata } from 'next';
 import Link from 'next/link';
 import {
   ShieldCheck,
@@ -13,8 +14,15 @@ import {
   Ticket,
   Info,
 } from 'lucide-react';
-import { SubNav, SectionHeading, IconCard, Panel } from '@/components/marketing/primitives';
+import { SiteShell } from '@/components/marketing/site-shell';
+import { PageHero, SubNav, SectionHeading, IconCard, Panel } from '@/components/marketing/primitives';
 import { SUPPORT_EMAIL } from '@/constants/links';
+
+export const metadata: Metadata = {
+  title: 'Security & privacy — LinkVerse',
+  description:
+    'How LinkVerse protects your links and your account: per-account isolation, secure sign-in storage, session control, tracker removal, safe link previews and anonymous, optional crash reports.',
+};
 
 const account = [
   {
@@ -77,25 +85,23 @@ const links = [
   },
 ];
 
-export function SecuritySection() {
+export default function SecurityPage() {
   return (
-    <div id={'security'} className={'mt-28 scroll-mt-24'}>
-      <div className={'mx-auto max-w-7xl px-[32px]'}>
-        <SectionHeading eyebrow={'Security & privacy'} title={'Private by design, honest about the details'}>
-          LinkVerse is built so your library belongs to you — here’s exactly how we protect your account and the links
-          you save.
-        </SectionHeading>
-        <SubNav
-          items={[
-            { href: '#account', label: 'Account security' },
-            { href: '#links', label: 'Link privacy' },
-            { href: '#transparency', label: 'Transparency' },
-          ]}
-        />
-      </div>
+    <SiteShell>
+      <PageHero pill={'Security & privacy'} title={'Private by design, honest about the details.'}>
+        LinkVerse is built so your library belongs to you — here’s exactly how we protect your account and the links you
+        save.
+      </PageHero>
+      <SubNav
+        items={[
+          { href: '#account', label: 'Account security' },
+          { href: '#links', label: 'Link privacy' },
+          { href: '#transparency', label: 'Transparency' },
+        ]}
+      />
 
-      <section className={'mx-auto max-w-7xl px-[32px] mt-16'}>
-        <SectionHeading sub id={'account'} eyebrow={'Account security'} title={'Locked to you, on every device'} />
+      <section className={'mx-auto max-w-7xl px-[32px] mt-24'}>
+        <SectionHeading id={'account'} eyebrow={'Account security'} title={'Locked to you, on every device'} />
         <div className={'mt-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6'}>
           {account.map((item) => (
             <IconCard key={item.title} icon={item.icon} title={item.title}>
@@ -106,7 +112,7 @@ export function SecuritySection() {
       </section>
 
       <section className={'mx-auto max-w-7xl px-[32px] mt-28'}>
-        <SectionHeading sub id={'links'} eyebrow={'Link privacy'} title={'Careful with what you save'} />
+        <SectionHeading id={'links'} eyebrow={'Link privacy'} title={'Careful with what you save'} />
         <div className={'mt-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6'}>
           {links.map((item) => (
             <IconCard key={item.title} icon={item.icon} title={item.title}>
@@ -118,7 +124,7 @@ export function SecuritySection() {
 
       <section className={'mx-auto max-w-7xl px-[32px] mt-28'}>
         <Panel>
-          <SectionHeading sub id={'transparency'} eyebrow={'Transparency'} title={'Straight answers'}>
+          <SectionHeading id={'transparency'} eyebrow={'Transparency'} title={'Straight answers'}>
             What we do — and what we don’t claim.
           </SectionHeading>
           <div className={'mt-10 grid grid-cols-1 md:grid-cols-2 gap-4 max-w-5xl mx-auto'}>
@@ -167,6 +173,6 @@ export function SecuritySection() {
           </p>
         </Panel>
       </section>
-    </div>
+    </SiteShell>
   );
 }

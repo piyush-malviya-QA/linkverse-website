@@ -1,8 +1,35 @@
+import Link from 'next/link';
 import { ReactNode } from 'react';
+import { ArrowRight } from 'lucide-react';
+
+export function PageHero({ pill, title, children }: { pill: string; title: string; children: ReactNode }) {
+  return (
+    <section className={'mx-auto max-w-7xl px-[32px] relative flex flex-col items-center text-center mt-20 mb-8'}>
+      <div
+        className={
+          'inline-flex items-center gap-2 rounded-full border border-border bg-card/60 px-4 py-1.5 text-sm text-muted-foreground backdrop-blur-[6px]'
+        }
+      >
+        <span className={'h-2 w-2 rounded-full bg-[#34D399]'} />
+        {pill}
+      </div>
+      <h1
+        className={
+          'mt-8 text-[40px] leading-[44px] md:text-[64px] md:leading-[66px] tracking-[-1.4px] font-semibold max-w-4xl'
+        }
+      >
+        {title}
+      </h1>
+      <p className={'mt-6 text-[18px] leading-[28px] md:text-[20px] md:leading-[32px] text-muted-foreground max-w-2xl'}>
+        {children}
+      </p>
+    </section>
+  );
+}
 
 export function SubNav({ items }: { items: { href: string; label: string }[] }) {
   return (
-    <div className={'mt-8 flex flex-wrap justify-center gap-2'}>
+    <div className={'mx-auto max-w-7xl px-[32px] flex flex-wrap justify-center gap-2'}>
       {items.map((item) => (
         <a
           key={item.href}
@@ -23,31 +50,18 @@ export function SectionHeading({
   eyebrow,
   title,
   children,
-  sub = false,
 }: {
   id?: string;
   eyebrow?: string;
   title: string;
   children?: ReactNode;
-  // Sub-section heading inside a larger landing-page section: one step smaller.
-  sub?: boolean;
 }) {
   return (
     <div id={id} className={'text-center max-w-2xl mx-auto scroll-mt-24'}>
       {eyebrow && <span className={'text-sm font-semibold tracking-widest uppercase text-[#A78BFA]'}>{eyebrow}</span>}
-      {sub ? (
-        <h3
-          className={'mt-2 text-[26px] leading-[32px] md:text-[32px] md:leading-[38px] tracking-[-0.6px] font-semibold'}
-        >
-          {title}
-        </h3>
-      ) : (
-        <h2
-          className={'mt-2 text-[32px] leading-[38px] md:text-[44px] md:leading-[50px] tracking-[-1px] font-semibold'}
-        >
-          {title}
-        </h2>
-      )}
+      <h2 className={'mt-2 text-[32px] leading-[38px] md:text-[44px] md:leading-[50px] tracking-[-1px] font-semibold'}>
+        {title}
+      </h2>
       {children && <p className={'mt-4 text-[17px] leading-7 text-muted-foreground'}>{children}</p>}
     </div>
   );
@@ -73,6 +87,20 @@ export function Panel({ children, className = '' }: { children: ReactNode; class
   return (
     <div className={`rounded-3xl border border-border bg-card/60 backdrop-blur-[6px] p-6 md:p-10 ${className}`}>
       {children}
+    </div>
+  );
+}
+
+export function MoreLink({ href, children }: { href: string; children: ReactNode }) {
+  return (
+    <div className={'mt-10 flex justify-center'}>
+      <Link
+        href={href}
+        className={'inline-flex items-center gap-2 text-[15px] font-medium text-[#A78BFA] hover:text-foreground'}
+      >
+        {children}
+        <ArrowRight className={'h-4 w-4'} />
+      </Link>
     </div>
   );
 }
