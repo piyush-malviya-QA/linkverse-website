@@ -1,94 +1,71 @@
 import Link from 'next/link';
-import Image from 'next/image';
-import { Separator } from '@/components/ui/separator';
-import { APP_STORE_URL, CHROME_STORE_URL, PLAY_STORE_URL } from '@/constants/links';
+import { ANDROID_BETA_URL, CHROME_STORE_URL } from '@/constants/links';
+import { LINKVERSE_NAV, LinkverseLogo } from '@/components/home/header/linkverse-nav';
 
+const linkClass = 'text-sm text-muted-foreground hover:text-foreground';
+
+// Same layout as the Paisa footer, plus the Legal column Paddle requires.
 export function Footer() {
   return (
-    <footer className={'mx-auto max-w-7xl px-[32px] mt-28 mb-12'}>
-      <Separator className={'footer-border mb-12'} />
+    <footer className={'mx-auto max-w-7xl px-[16px] md:px-[32px] mt-28 mb-12'}>
+      <div className={'h-px bg-border mb-12'} />
       <div className={'grid grid-cols-2 md:grid-cols-5 gap-10'}>
         <div className={'col-span-2 md:col-span-1 flex flex-col gap-4'}>
-          <Image src={'/logo.svg'} alt={'LinkVerse'} width={150} height={28} />
-          <p className={'text-sm leading-6 text-muted-foreground max-w-[240px]'}>
-            Your personal universe of saved links — organized, searchable, and always alive.
+          <LinkverseLogo />
+          <p className={'text-sm leading-6 text-muted-foreground max-w-[260px]'}>
+            Your personal universe of saved links. Free keeps them on your device; Pro syncs them everywhere.
           </p>
         </div>
         <div className={'flex flex-col gap-3'}>
-          <span className={'text-sm font-semibold'}>Product</span>
-          <Link className={'text-sm text-muted-foreground hover:text-foreground'} href={'/linkverse/features'}>
-            Features
-          </Link>
-          <Link className={'text-sm text-muted-foreground hover:text-foreground'} href={'/linkverse/how-it-works'}>
-            How it works
-          </Link>
-          <Link className={'text-sm text-muted-foreground hover:text-foreground'} href={'/linkverse/security'}>
-            Security &amp; privacy
-          </Link>
-          <Link className={'text-sm text-muted-foreground hover:text-foreground'} href={'/linkverse#pricing'}>
-            Pricing
-          </Link>
+          <span className={'text-sm font-semibold'}>LinkVerse</span>
+          {LINKVERSE_NAV.map((item) => (
+            <Link key={item.href} className={linkClass} href={item.href}>
+              {item.label}
+            </Link>
+          ))}
         </div>
         <div className={'flex flex-col gap-3'}>
           <span className={'text-sm font-semibold'}>Get LinkVerse</span>
-          <Link
-            className={'text-sm text-muted-foreground hover:text-foreground'}
-            href={CHROME_STORE_URL}
-            target={'_blank'}
-          >
+          <a className={linkClass} href={CHROME_STORE_URL} target={'_blank'} rel={'noreferrer'}>
             Chrome extension
-          </Link>
-          <Link
-            className={'text-sm text-muted-foreground hover:text-foreground'}
-            href={APP_STORE_URL}
-            target={'_blank'}
-          >
-            iOS app
-          </Link>
-          <Link
-            className={'text-sm text-muted-foreground hover:text-foreground'}
-            href={PLAY_STORE_URL}
-            target={'_blank'}
-          >
-            Android app
-          </Link>
-        </div>
-        <div className={'flex flex-col gap-3'}>
-          <span className={'text-sm font-semibold'}>Support</span>
-          <Link
-            className={'text-sm text-muted-foreground hover:text-foreground'}
-            href={'/contact?app=linkverse&type=feature'}
-          >
+          </a>
+          <a className={linkClass} href={ANDROID_BETA_URL}>
+            Android (testing)
+          </a>
+          <span className={'text-sm text-muted-foreground/70'}>iOS (coming later)</span>
+          <Link className={linkClass} href={'/contact?app=linkverse&type=feature'}>
             Request a feature
           </Link>
-          <Link
-            className={'text-sm text-muted-foreground hover:text-foreground'}
-            href={'/contact?app=linkverse&type=complaint'}
-          >
-            Report a problem
-          </Link>
-          <Link className={'text-sm text-muted-foreground hover:text-foreground'} href={'/contact?app=linkverse'}>
+          <Link className={linkClass} href={'/contact?app=linkverse'}>
             Contact
           </Link>
         </div>
         <div className={'flex flex-col gap-3'}>
           <span className={'text-sm font-semibold'}>Legal</span>
-          <Link className={'text-sm text-muted-foreground hover:text-foreground'} href={'/linkverse/privacy'}>
+          <Link className={linkClass} href={'/linkverse/privacy'}>
             Privacy Policy
           </Link>
-          <Link className={'text-sm text-muted-foreground hover:text-foreground'} href={'/linkverse/terms'}>
+          <Link className={linkClass} href={'/linkverse/terms'}>
             Terms of Service
           </Link>
-          <Link className={'text-sm text-muted-foreground hover:text-foreground'} href={'/linkverse/refund'}>
+          <Link className={linkClass} href={'/linkverse/refund'}>
             Refund Policy
           </Link>
         </div>
+        <div className={'flex flex-col gap-3'}>
+          <span className={'text-sm font-semibold'}>GeassForge</span>
+          <Link className={linkClass} href={'/'}>
+            Studio home
+          </Link>
+          <Link className={linkClass} href={'/paisa'}>
+            Paisa
+          </Link>
+        </div>
       </div>
-      <Separator className={'footer-border my-8'} />
-      <div className={'flex flex-col md:flex-row justify-between items-center gap-3 text-sm text-muted-foreground'}>
-        <span>© {new Date().getFullYear()} LinkVerse. All rights reserved.</span>
-        <span>Payments securely processed by Paddle, our merchant of record.</span>
-      </div>
+      <p className={'mt-12 text-sm text-muted-foreground'}>
+        © {new Date().getFullYear()} GeassForge. Payments for LinkVerse Pro are processed by Paddle, our merchant of
+        record.
+      </p>
     </footer>
   );
 }

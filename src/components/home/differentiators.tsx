@@ -34,10 +34,14 @@ const items: Item[] = [
   },
   {
     icon: <RefreshCw className={'h-6 w-6'} />,
-    title: 'Offline-first, synced everywhere',
+    title: 'On your device, or synced with Pro',
     description:
-      'Saving never waits for the network. Sign in and your library follows you to every phone, browser and the web.',
-    points: ['Works fully without an account', 'Real-time sync across devices', 'Duplicates merged automatically'],
+      'On Free, your links are stored only on your device. Upgrade to Pro and your library syncs to every phone, browser and the web.',
+    points: [
+      'Free works fully without an account',
+      'Pro: real-time sync across devices',
+      'Duplicates merged automatically',
+    ],
   },
 ];
 

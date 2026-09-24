@@ -4,23 +4,27 @@ import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/
 const faqs = [
   {
     q: 'Which browsers and devices does LinkVerse support?',
-    a: 'LinkVerse has a browser extension for Chrome and other Chromium browsers (Edge, Brave, Arc), native apps for iOS and Android, and a web library you can open in any browser. Everything syncs through a single account.',
+    a: 'LinkVerse has a browser extension for Chrome and other Chromium browsers (Edge, Brave, Arc) and an Android app, which is still in testing — email us to join. An iOS app is planned but not available yet. Pro subscribers also get a web library they can open in any browser.',
   },
   {
     q: 'Do I need an account?',
-    a: 'No. You can skip sign-up and use every app feature on your device. Create an account whenever you want sync — everything you already saved moves into it automatically.',
+    a: 'Not on Free. Skip sign-up and use LinkVerse on your device — your links are stored there only. You need an account for Pro, which is what turns on sync.',
   },
   {
     q: 'Does it work offline?',
-    a: 'Yes. Links are saved on your device first, so saving never waits for the network. They sync as soon as you are back online.',
+    a: 'Yes. Links are saved on your device first, so saving never waits for the network. On Pro, they sync as soon as you are back online.',
   },
   {
     q: 'Is LinkVerse free?',
-    a: 'Yes. The Free plan lets you save, organize, search and sync your links across devices. A Pro plan with advanced capabilities is coming soon.',
+    a: 'Yes. The Free plan lets you save, organize and search your links, and keeps them only on the device you saved them on — they are not stored on our servers and do not sync. Pro adds sync: your links are stored on our servers so they can follow you to every device.',
+  },
+  {
+    q: 'What changes when I upgrade to Pro?',
+    a: 'Your links, collections, tags and reminder progress are uploaded to our servers and kept in sync across your devices and the web library. If you stay on Free, nothing you save is sent to our servers.',
   },
   {
     q: 'What happens if I save the same link twice?',
-    a: 'LinkVerse recognises it — even if one copy has tracking parameters or came through a short link — and tells you it is already saved. If two devices save the same page, the copies are merged into one.',
+    a: 'LinkVerse recognises it — even if one copy has tracking parameters or came through a short link — and tells you it is already saved. On Pro, if two devices save the same page, the copies are merged into one.',
   },
   {
     q: 'What is dead-link monitoring?',
@@ -32,7 +36,7 @@ const faqs = [
   },
   {
     q: 'How is my data kept private?',
-    a: 'Your links are stored in your own account and isolated with row-level security, so only you can read them. Tracking parameters are stripped from links, crash reports are anonymous and optional, and you can sign out other devices and export your data at any time.',
+    a: 'On Free, your links stay on your device and are never sent to our servers. On Pro, they are stored in your own account and isolated with row-level security, so only you can read them. Tracking parameters are stripped from links, crash reports are anonymous and optional, and you can export your data at any time.',
   },
   {
     q: 'Can I bring my existing bookmarks?',

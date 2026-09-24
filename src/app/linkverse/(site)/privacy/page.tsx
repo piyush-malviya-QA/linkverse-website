@@ -4,52 +4,84 @@ import { SUPPORT_EMAIL } from '@/constants/links';
 
 export const metadata: Metadata = {
   title: 'Privacy Policy — LinkVerse',
-  description: 'How LinkVerse collects, uses, stores and protects your data.',
+  description:
+    'How LinkVerse collects, uses, stores and protects your data. On Free your links stay on your device; on Pro they are stored on our servers so they can sync.',
 };
 
 export default function PrivacyPage() {
   return (
-    <LegalShell title={'Privacy Policy'} updated={'July 2, 2026'}>
+    <LegalShell title={'Privacy Policy'} updated={'September 24, 2026'}>
       <p>
-        This Privacy Policy explains how LinkVerse (“we”, “us”) collects, uses, and protects your information when
-        you use the LinkVerse browser extension, mobile apps, and website (together, the “Service”). By using the
-        Service you agree to this policy.
+        This Privacy Policy explains how LinkVerse (“we”, “us”), a GeassForge product, collects, uses, and protects your
+        information when you use the LinkVerse browser extension, Android app, and website (together, the “Service”). By
+        using the Service you agree to this policy.
+      </p>
+
+      <h2>Where your links are stored: Free and Pro</h2>
+      <p>Where your saved links live depends on your plan:</p>
+      <ul>
+        <li>
+          <strong>Free plan — on your device only.</strong> The links you save, their previews, and your collections,
+          tags, and reminders are stored only on the device where you saved them. They are not uploaded to or stored on
+          our servers, and they do not sync between your devices. If you uninstall the app or extension, or clear its
+          data, those links are removed and we cannot recover them.
+        </li>
+        <li>
+          <strong>Pro plan — stored on our servers to provide sync.</strong> When you subscribe to Pro, your saved links
+          and the data that goes with them (see below), including anything you saved before upgrading, are uploaded to
+          and stored on our servers so we can keep them in sync across your devices and the web library. By subscribing
+          to Pro you agree to this upload and storage.
+        </li>
+      </ul>
+      <p>
+        If you end your Pro subscription, your links remain on the devices you use. You can ask us to delete the copy on
+        our servers at any time (see “Your rights”).
       </p>
 
       <h2>Information we collect</h2>
       <ul>
         <li>
-          <strong>Account information.</strong> When you create an account we collect your email address and an
-          encrypted password managed by our authentication provider.
+          <strong>Free plan.</strong> We do not collect your saved links. Link previews are fetched by the app directly
+          from the website you saved, not through our servers. If you turn on anonymous crash reports, they are scrubbed
+          of links, tokens, cookies and IP addresses before they are sent.
         </li>
         <li>
-          <strong>Your saved content.</strong> The links you save and the metadata we fetch for them (title,
-          description, image, favicon, domain), along with your collections, tags, and read/archive state.
+          <strong>Account information.</strong> An account is needed for Pro. When you create one we collect your email
+          address and a password, which is handled by our authentication provider and never stored in plain text.
         </li>
         <li>
-          <strong>Device &amp; session information.</strong> Basic device and browser details used to keep your
-          sessions in sync and let you manage which devices are signed in.
+          <strong>Your saved content (Pro only).</strong> The links you save and their preview details (title,
+          description, image, site icon, domain), along with your collections, tags, pins, archive state, and reminder
+          progress.
+        </li>
+        <li>
+          <strong>Device and session information (Pro only).</strong> Basic device and browser details used to keep your
+          devices in sync and let you see and sign out the devices on your account.
         </li>
         <li>
           <strong>Billing information.</strong> If you subscribe, payments are handled by Paddle, our merchant of
-          record. We do not receive or store your full card details — only a subscription status and identifiers
+          record. We do not receive or store your full card details — only a subscription status and the identifiers
           needed to provide your plan.
         </li>
       </ul>
 
       <h2>How we use your information</h2>
       <ul>
-        <li>To provide the Service: saving, organizing, searching, monitoring, and syncing your links.</li>
-        <li>To send you account, security, and (if enabled) resurface-reminder notifications.</li>
-        <li>To operate subscriptions and comply with legal and tax obligations via our payment processor.</li>
+        <li>
+          To provide the Service, and on Pro, to store and sync your links across your devices and the web library.
+        </li>
+        <li>To send you account and security messages.</li>
+        <li>To operate subscriptions and meet legal and tax obligations through our payment provider.</li>
         <li>To maintain, secure, and improve the Service.</li>
       </ul>
 
       <h2>How your data is stored and protected</h2>
       <p>
-        Your data is stored with our infrastructure provider and isolated on a per-account basis using row-level
-        security, so that only you can access your own links and collections. We do not sell your personal data, and
-        we do not use the contents of your saved links for advertising.
+        On Free, your links are kept in the app’s own storage on your device, which your operating system keeps separate
+        from other apps. On Pro, your data is stored with our infrastructure provider and isolated per account using
+        row-level security, so only your account can access your links and collections. Your Pro data is not end-to-end
+        encrypted: our servers can process it in order to sync it. We do not sell your personal data, and we do not use
+        the contents of your saved links for advertising.
       </p>
 
       <h2>Data sharing</h2>
@@ -61,9 +93,22 @@ export default function PrivacyPage() {
 
       <h2>Your rights</h2>
       <p>
-        You can access, export, or delete your data at any time from within the app, or by contacting us. You may
-        sign out of individual devices or all devices, and you may delete your account, which removes your saved
-        links and collections.
+        On Free, your data is on your device, and you can export or delete it from the app at any time. On Pro, you can
+        also access, export, or delete the data stored on our servers from within the app or by contacting us. You can
+        sign out of individual devices or all devices, and you can delete your account, which removes your saved links
+        and collections from our servers.
+      </p>
+
+      <h2>App availability</h2>
+      <p>
+        The LinkVerse Android app is in testing and is not yet publicly released. An iOS app is not available yet. This
+        policy applies to test versions too, and we will update it as the apps are released.
+      </p>
+
+      <h2>Changes to this policy</h2>
+      <p>
+        We may update this policy from time to time. If we change how or where your links are stored, we will update
+        this page and, where appropriate, tell you in the app before the change applies to you.
       </p>
 
       <h2>Contact</h2>

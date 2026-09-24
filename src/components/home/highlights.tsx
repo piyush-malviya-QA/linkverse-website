@@ -10,17 +10,17 @@ const items = [
   {
     icon: <CopyCheck className={'h-5 w-5'} />,
     title: 'Never the same link twice',
-    body: 'Duplicates are caught when you save — and merged if two of your devices save the same page.',
+    body: 'Duplicates are caught when you save — and on Pro, merged if two of your devices save the same page.',
   },
   {
     icon: <UserX className={'h-5 w-5'} />,
-    title: 'No account needed',
-    body: 'Use the whole app offline and signed out. Sign in later and everything comes with you.',
+    title: 'No account needed on Free',
+    body: 'Use the app offline and signed out. On Free your links stay on this device; upgrade to Pro and they come with you.',
   },
   {
     icon: <Globe className={'h-5 w-5'} />,
-    title: 'A web library too',
-    body: 'Manage your library in any browser with bulk actions, keyboard shortcuts and CSV or HTML export.',
+    title: 'A web library with Pro',
+    body: 'Pro syncs your library to the web, so you can manage it in any browser with bulk actions, keyboard shortcuts and CSV or HTML export.',
   },
 ];
 
