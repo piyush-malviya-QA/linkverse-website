@@ -7,20 +7,20 @@ Marketing site + billing/auth pages for LinkVerse, built on the
 ## What's here
 
 `geassforge.com` hosts multiple products side by side, each namespaced under its own path
-prefix. LinkVerse lives under `/linkverse` so the domain root is free for future products.
+prefix. LinkVerse lives under `/linkverse`; the domain root is the GeassForge studio page that links to each product.
 
-| Route | Purpose |
-| --- | --- |
-| `/` | Redirects to `/linkverse` (no multi-product landing page yet). |
-| `/linkverse` | LinkVerse marketing landing page (hero, features, how-it-works, platforms, pricing, FAQ). |
-| `/linkverse/login`, `/linkverse/signup` | Supabase email/password auth (same project as the app + extension). |
-| `/linkverse/reset-password` | Password-recovery form. Handles a recovery session, a `code` in the URL, or requesting a fresh reset email. |
-| `/linkverse/auth/callback` | Supabase email-confirmation / OAuth / recovery redirect. Routes `type=recovery` to `/linkverse/reset-password`. |
-| `/linkverse/checkout/[priceId]` | Paddle Checkout for a given price. |
-| `/linkverse/checkout/success` | Post-checkout thank-you + deep link back to the app (`linkverse://checkout-complete`). |
-| `/linkverse/api/webhook` | Paddle webhook → writes `customers` + `subscriptions` to Supabase (fulfillment). |
-| `/linkverse/dashboard/*` | Subscription & payment management for signed-in users. |
-| `/linkverse/privacy`, `/linkverse/terms`, `/linkverse/refund` | Legal pages (required by Paddle as merchant of record). |
+| Route                                                         | Purpose                                                                                                                       |
+| ------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------- |
+| `/`                                                           | GeassForge studio landing page (animated hero, products, principles, process, contact). Own root layout in `src/app/(forge)`. |
+| `/linkverse`                                                  | LinkVerse marketing landing page (hero, features, how-it-works, platforms, pricing, FAQ).                                     |
+| `/linkverse/login`, `/linkverse/signup`                       | Supabase email/password auth (same project as the app + extension).                                                           |
+| `/linkverse/reset-password`                                   | Password-recovery form. Handles a recovery session, a `code` in the URL, or requesting a fresh reset email.                   |
+| `/linkverse/auth/callback`                                    | Supabase email-confirmation / OAuth / recovery redirect. Routes `type=recovery` to `/linkverse/reset-password`.               |
+| `/linkverse/checkout/[priceId]`                               | Paddle Checkout for a given price.                                                                                            |
+| `/linkverse/checkout/success`                                 | Post-checkout thank-you + deep link back to the app (`linkverse://checkout-complete`).                                        |
+| `/linkverse/api/webhook`                                      | Paddle webhook → writes `customers` + `subscriptions` to Supabase (fulfillment).                                              |
+| `/linkverse/dashboard/*`                                      | Subscription & payment management for signed-in users.                                                                        |
+| `/linkverse/privacy`, `/linkverse/terms`, `/linkverse/refund` | Legal pages (required by Paddle as merchant of record).                                                                       |
 
 ## Local development
 
@@ -33,16 +33,16 @@ npm run build                        # production build
 
 ## Environment variables
 
-| Var | Where to get it | Notes |
-| --- | --- | --- |
-| `NEXT_PUBLIC_SUPABASE_URL` | Supabase → Project Settings → API | `https://wiydzctrxqkwasmbouzt.supabase.co` |
-| `NEXT_PUBLIC_SUPABASE_ANON_KEY` | Supabase → Project Settings → API | Public/anon key (safe in the browser) |
-| `SUPABASE_SERVICE_ROLE_KEY` | Supabase → Project Settings → API | **Secret.** Used by the webhook to write billing rows. |
-| `NEXT_PUBLIC_SITE_URL` | — | `https://geassforge.com` (used for OAuth redirect) |
-| `NEXT_PUBLIC_PADDLE_ENV` | — | `sandbox` or `production` |
-| `PADDLE_API_KEY` | Paddle → Developer tools → Authentication | **Secret.** Server-side Paddle API calls. |
-| `NEXT_PUBLIC_PADDLE_CLIENT_TOKEN` | Paddle → Developer tools → Authentication | Client token for Checkout. |
-| `PADDLE_NOTIFICATION_WEBHOOK_SECRET` | Paddle → Developer tools → Notifications | **Secret.** Created when you add the webhook (below). |
+| Var                                  | Where to get it                           | Notes                                                  |
+| ------------------------------------ | ----------------------------------------- | ------------------------------------------------------ |
+| `NEXT_PUBLIC_SUPABASE_URL`           | Supabase → Project Settings → API         | `https://wiydzctrxqkwasmbouzt.supabase.co`             |
+| `NEXT_PUBLIC_SUPABASE_ANON_KEY`      | Supabase → Project Settings → API         | Public/anon key (safe in the browser)                  |
+| `SUPABASE_SERVICE_ROLE_KEY`          | Supabase → Project Settings → API         | **Secret.** Used by the webhook to write billing rows. |
+| `NEXT_PUBLIC_SITE_URL`               | —                                         | `https://geassforge.com` (used for OAuth redirect)     |
+| `NEXT_PUBLIC_PADDLE_ENV`             | —                                         | `sandbox` or `production`                              |
+| `PADDLE_API_KEY`                     | Paddle → Developer tools → Authentication | **Secret.** Server-side Paddle API calls.              |
+| `NEXT_PUBLIC_PADDLE_CLIENT_TOKEN`    | Paddle → Developer tools → Authentication | Client token for Checkout.                             |
+| `PADDLE_NOTIFICATION_WEBHOOK_SECRET` | Paddle → Developer tools → Notifications  | **Secret.** Created when you add the webhook (below).  |
 
 The Supabase billing tables (`public.customers`, `public.subscriptions`) have already been
 created in project `wiydzctrxqkwasmbouzt` with RLS + authenticated-read policies.
