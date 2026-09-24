@@ -166,7 +166,7 @@ flowchart TD
     C -- No --> D[goAsync, background thread]
     D --> E[Repo.ingest]
     E --> F{Sender is a known bank?}
-    F -- No --> L1[Log: 'unknown sender, not from a recognised bank']
+    F -- No --> L1[Dropped: not saved, not logged]
     F -- Yes --> G{Older than cutoff?}
     G -- Yes --> L2[Log: 'older than the cutoff, not counted']
     G -- No --> H{Matches a template you marked<br/>'not a transaction'?}
@@ -187,6 +187,7 @@ flowchart TD
     P --> Q
 ```
 
+- A message from a sender that is not a recognised bank is dropped before anything is written, so personal texts never reach the database or the log (paisa PR #19).
 - Every message from a bank, whatever happened to it, is written to the **message log** with a plain-English outcome, e.g. `saved: DEBIT 40.0 HDFC:1111 by HDFC_UPI_OUT`.
 - **Duplicate protection:** each transaction's key is `sender|SHA-256(body)`. The same message delivered live and then found again by backfill is stored once.
 - The receiver never crashes on a bad message; any error is logged and the next message is processed normally.
@@ -201,7 +202,7 @@ flowchart TD
 
 **How to use it:** **Setup → Message log → Add a message by hand**. Paste the sender (for example `JD-HDFCBK-S`) and the full SMS text, then tap **Parse and save**. It is saved with today's date and time.
 
-**How it works:** `Vm.ingestManual` calls `Repo.ingest` with the current time, so the same checks, parser, review rules and budget check apply. The result shows as _"Saved as a transaction"_, _"Saved, but needs review"_, or _"Could not parse this message"_ (the log then says why).
+**How it works:** `Vm.ingestManual` calls `Repo.ingest` with the current time, so the same checks, parser, review rules and budget check apply. The result shows as _"Saved as a transaction"_, _"Saved, but needs review"_, or _"Could not parse this message"_ (the log then says why). A sender that is not a recognised bank is refused with _"Sender not recognised as a bank."_ and nothing is logged.
 
 ### 3.4 Type a balance
 
@@ -466,7 +467,7 @@ Long-press the home screen → Widgets → Paisa. Two widgets are offered:
 ### How to use it
 
 - **Setup → Message log** lists the last 200 bank messages and what Paisa did with each one ("saved", "needs review", "not a transaction", "already recorded"…).
-- **Share diagnostics** writes the log to a file and opens the share sheet, to report a message that did not parse. Every digit is replaced by 9 and accounts are renamed, so amounts, balances and card numbers do not leave the phone.
+- **Share diagnostics** writes the log to a file and opens the share sheet, to report a message that did not parse. Only bank messages are included. Every digit, in the text and in the sender line, is replaced by 9 and accounts are renamed, so amounts, balances and card numbers do not leave the phone.
 - **Clear** empties the log.
 
 ### How it works
