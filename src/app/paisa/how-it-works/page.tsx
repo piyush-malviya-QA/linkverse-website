@@ -58,7 +58,7 @@ const ingest: FlowStep[] = [
   {
     title: 'Is it from a bank Paisa knows?',
     body: 'The sender ID is matched against HDFC, ICICI, SBI, SBI Card, Kotak, Axis and UCO.',
-    branches: [{ when: 'No', then: 'Logged as “unknown sender” and left alone.', tone: 'bad' }],
+    branches: [{ when: 'No', then: 'Ignored completely. Personal texts are never saved or logged.', tone: 'bad' }],
   },
   {
     title: 'Is it new?',
