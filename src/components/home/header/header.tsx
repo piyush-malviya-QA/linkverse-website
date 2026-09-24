@@ -8,9 +8,15 @@ import { createClient } from '@/utils/supabase/client';
 import { useUserInfo } from '@/hooks/useUserInfo';
 import { LINKVERSE_NAV, LinkverseLogo } from '@/components/home/header/linkverse-nav';
 
+interface Props {
+  // Used on pages with a dark gradient backdrop (e.g. login), where the
+  // default muted-foreground nav text is hard to read.
+  light?: boolean;
+}
+
 // Same layout as the Paisa header: logo, centred page links, studio link and
 // account button on the right, and a drop-down menu on small screens.
-export default function Header() {
+export default function Header({ light = false }: Props) {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
   const supabase = createClient();
@@ -19,6 +25,9 @@ export default function Header() {
   const account = user?.id
     ? { href: '/linkverse/dashboard', label: 'Dashboard' }
     : { href: '/linkverse/login', label: 'Sign in' };
+
+  const navLinkClass = (active: boolean) =>
+    light ? (active ? 'text-white' : 'text-white/80 hover:text-white') : active ? 'text-foreground' : 'text-muted-foreground hover:text-foreground';
 
   return (
     <nav aria-label={'LinkVerse'}>
@@ -34,14 +43,17 @@ export default function Header() {
               key={item.href}
               href={item.href}
               aria-current={pathname === item.href ? 'page' : undefined}
-              className={pathname === item.href ? 'text-foreground' : 'text-muted-foreground hover:text-foreground'}
+              className={navLinkClass(pathname === item.href)}
             >
               {item.label}
             </Link>
           ))}
         </div>
         <div className={'flex flex-1 items-center justify-end gap-3'}>
-          <Link href={'/'} className={'hidden lg:inline text-sm text-muted-foreground hover:text-foreground'}>
+          <Link
+            href={'/'}
+            className={`hidden lg:inline text-sm ${light ? 'text-white/80 hover:text-white' : 'text-muted-foreground hover:text-foreground'}`}
+          >
             GeassForge
           </Link>
           <Link
