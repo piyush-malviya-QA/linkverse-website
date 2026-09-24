@@ -12,7 +12,7 @@ export function HeroSection() {
         }
       >
         <span className={'h-2 w-2 rounded-full bg-[#34D399]'} />
-        Browser extension · Android app in testing · iOS coming later
+        Browser extension · Android app in testing · iOS coming later · by GeassForge
       </div>
       <h1
         className={
