@@ -17,10 +17,10 @@ export const metadata: Metadata = {
   metadataBase: new URL('https://geassforge.com'),
   title: 'GeassForge — Small tools, forged to last',
   description:
-    'GeassForge is an independent studio building focused, durable software. Home of LinkVerse — your personal universe of saved links.',
+    'GeassForge is an independent studio building focused, durable software. Home of LinkVerse, your personal universe of saved links, and Paisa, a private money tracker built on your bank SMS.',
   openGraph: {
     title: 'GeassForge — Small tools, forged to last',
-    description: 'An independent studio building focused, durable software. Home of LinkVerse.',
+    description: 'An independent studio building focused, durable software. Home of LinkVerse and Paisa.',
     url: 'https://geassforge.com',
     siteName: 'GeassForge',
     type: 'website',

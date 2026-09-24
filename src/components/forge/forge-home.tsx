@@ -1,7 +1,18 @@
 import Link from 'next/link';
 import Image from 'next/image';
 import { CSSProperties } from 'react';
-import { ArrowUpRight, Link2, BellRing, HeartPulse, RefreshCw, Mail } from 'lucide-react';
+import {
+  ArrowUpRight,
+  Link2,
+  BellRing,
+  HeartPulse,
+  RefreshCw,
+  Mail,
+  MessageSquareText,
+  WifiOff,
+  Fingerprint,
+  IndianRupee,
+} from 'lucide-react';
 import { SUPPORT_EMAIL } from '@/constants/links';
 import { EmberField } from '@/components/forge/ember-field';
 import { RevealObserver, TiltCard } from '@/components/forge/motion';
@@ -52,6 +63,12 @@ const LINKVERSE_FEATURES = [
   { icon: HeartPulse, label: 'Dead-link monitoring' },
   { icon: BellRing, label: 'Resurface reminders' },
   { icon: RefreshCw, label: 'Real-time cross-device sync' },
+];
+
+const PAISA_FEATURES = [
+  { icon: MessageSquareText, label: 'Bank SMS logged automatically' },
+  { icon: WifiOff, label: 'No internet permission, ever' },
+  { icon: Fingerprint, label: 'Encrypted, behind your fingerprint' },
 ];
 
 function Sigil({ className }: { className?: string }) {
@@ -108,24 +125,34 @@ function Wordmark() {
   );
 }
 
-function OrbitVisual() {
-  const nodes = ['article', 'video', 'docs', 'thread', 'recipe', 'paper'];
+function OrbitVisual({
+  nodes,
+  icon,
+  core,
+  variant,
+}: {
+  nodes: string[];
+  icon: typeof Link2;
+  core: string;
+  variant?: 'emerald';
+}) {
+  const Icon = icon;
   return (
-    <div className="orbit" aria-hidden="true">
+    <div className={`orbit${variant ? ` orbit--${variant}` : ''}`} aria-hidden="true">
       <div className="orbit-ring orbit-ring--a" />
       <div className="orbit-ring orbit-ring--b" />
       <div className="orbit-track">
         {nodes.map((label, i) => (
           <span key={label} className="orbit-node" style={{ '--i': i, '--n': nodes.length } as CSSProperties}>
             <span className="orbit-chip">
-              <Link2 size={11} />
+              <Icon size={11} />
               {label}
             </span>
           </span>
         ))}
       </div>
       <div className="orbit-core">
-        <Image src="/linkverse-icon.png" alt="" width={72} height={72} />
+        <Image src={core} alt="" width={72} height={72} />
       </div>
     </div>
   );
@@ -186,6 +213,9 @@ export function ForgeHome() {
                 </a>
                 <Link href="/linkverse" className="btn btn--ghost">
                   Open LinkVerse
+                </Link>
+                <Link href="/paisa" className="btn btn--ghost">
+                  Meet Paisa
                 </Link>
               </div>
             </div>
@@ -251,29 +281,67 @@ export function ForgeHome() {
                     Explore LinkVerse <ArrowUpRight size={18} />
                   </span>
                 </div>
-                <OrbitVisual />
+                <OrbitVisual
+                  nodes={['article', 'video', 'docs', 'thread', 'recipe', 'paper']}
+                  icon={Link2}
+                  core="/linkverse-icon.png"
+                />
               </Link>
             </TiltCard>
 
-            {['02', '03'].map((n, i) => (
-              <div key={n} className="product product--wip" data-reveal style={{ '--rd': i + 1 } as CSSProperties}>
-                <div className="product-meta">
-                  <span className="tag tag--wip">In the forge</span>
-                  <span className="product-index">№ {n}</span>
+            <TiltCard className="product product--live">
+              <Link href="/paisa" className="product-link product-link--emerald">
+                <div className="product-copy">
+                  <div className="product-meta">
+                    <span className="tag tag--live">
+                      <span className="tag-dot" /> Early access
+                    </span>
+                    <span className="product-index">№ 02</span>
+                  </div>
+                  <h3 className="product-name">Paisa</h3>
+                  <p className="product-tagline">
+                    Your bank SMS, turned into a private money tracker. Balances, card bills and spending — without
+                    typing a single transaction.
+                  </p>
+                  <ul className="product-features">
+                    {PAISA_FEATURES.map(({ icon: Icon, label }) => (
+                      <li key={label}>
+                        <Icon size={16} />
+                        {label}
+                      </li>
+                    ))}
+                  </ul>
+                  <p className="product-platforms">Android · Offline · Encrypted</p>
+                  <span className="product-cta">
+                    Explore Paisa <ArrowUpRight size={18} />
+                  </span>
                 </div>
-                <div className="wip-glyph" aria-hidden="true">
-                  <span>?</span>
-                </div>
-                <h3 className="product-name product-name--sm">Untitled</h3>
-                <p className="product-tagline">
-                  Still glowing on the anvil. We&apos;ll share it once it&apos;s been tempered.
-                </p>
-                <div className="temper" aria-hidden="true">
-                  <div className="temper-bar" />
-                </div>
-                <p className="temper-label">Tempering…</p>
+                <OrbitVisual
+                  nodes={['UPI', 'HDFC', 'SBI', 'ICICI', 'Kotak', 'Axis', 'card bill', 'FASTag']}
+                  icon={IndianRupee}
+                  core="/paisa-icon.svg"
+                  variant="emerald"
+                />
+              </Link>
+            </TiltCard>
+
+            <div className="product product--wip product--wide" data-reveal>
+              <div className="product-meta">
+                <span className="tag tag--wip">In the forge</span>
+                <span className="product-index">№ 03</span>
               </div>
-            ))}
+              <div className="wip-glyph" aria-hidden="true">
+                <span>?</span>
+              </div>
+              <h3 className="product-name product-name--sm">Untitled</h3>
+              <p className="product-tagline">
+                Still glowing on the anvil. We&apos;ll share it once it&apos;s been tempered.
+              </p>
+              <div className="temper" aria-hidden="true">
+                <div className="temper-bar" />
+              </div>
+              <p className="temper-label">Tempering…</p>
+            </div>
           </div>
         </section>
 
@@ -350,6 +418,7 @@ export function ForgeHome() {
             <Wordmark />
             <nav className="footer-links" aria-label="Footer">
               <Link href="/linkverse">LinkVerse</Link>
+              <Link href="/paisa">Paisa</Link>
               <Link href="/linkverse/privacy">Privacy</Link>
               <Link href="/linkverse/terms">Terms</Link>
               <a href={`mailto:${SUPPORT_EMAIL}`}>Contact</a>
