@@ -3,15 +3,39 @@
 import { useActionState } from 'react';
 import { Check, LoaderCircle } from 'lucide-react';
 import { submitEarlyAccess } from '@/utils/forms/actions';
-import type { FormState } from '@/utils/forms/options';
+import type { EarlyAccessApp, FormState } from '@/utils/forms/options';
 
 const INITIAL: FormState = { status: 'idle' };
+
+// Per-app wording. The form, server action and table are shared.
+const COPY: Record<
+  EarlyAccessApp,
+  { done: string; noteLabel: string; notePlaceholder: string; button: string; pending: string; footnote: string }
+> = {
+  paisa: {
+    done: 'We’ll email you the Android app as soon as it’s ready. No spam, and nothing else.',
+    noteLabel: 'Your banks or anything we should know',
+    notePlaceholder: 'e.g. HDFC, SBI and an ICICI credit card',
+    button: 'Get early access',
+    pending: 'Joining…',
+    footnote: 'We only use your email to send you Paisa. The app itself never goes online.',
+  },
+  linkverse: {
+    done: 'We’ll email you an invite to the LinkVerse Android test. No spam, and nothing else.',
+    noteLabel: 'Your phone model or anything we should know',
+    notePlaceholder: 'e.g. Pixel 8 on Android 15; I mostly save from YouTube and Chrome',
+    button: 'Join the Android test',
+    pending: 'Joining…',
+    footnote: 'We only use your email to send you the LinkVerse test invite and updates about it.',
+  },
+};
 
 const input =
   'w-full h-12 rounded-lg border border-border bg-background px-4 text-base placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary';
 
-export function EarlyAccessForm({ source = 'website' }: { source?: string }) {
+export function EarlyAccessForm({ app, source = 'website' }: { app: EarlyAccessApp; source?: string }) {
   const [state, action, pending] = useActionState(submitEarlyAccess, INITIAL);
+  const copy = COPY[app];
 
   if (state.status === 'success') {
     return (
@@ -23,9 +47,7 @@ export function EarlyAccessForm({ source = 'website' }: { source?: string }) {
           <Check className={'h-6 w-6'} />
         </span>
         <p className={'paisa-font-display text-2xl font-semibold'}>You&apos;re on the list</p>
-        <p className={'text-muted-foreground max-w-sm'}>
-          We&apos;ll email you the Android app as soon as it&apos;s ready. No spam, and nothing else.
-        </p>
+        <p className={'text-muted-foreground max-w-sm'}>{copy.done}</p>
       </div>
     );
   }
@@ -35,7 +57,7 @@ export function EarlyAccessForm({ source = 'website' }: { source?: string }) {
       action={action}
       className={'flex flex-col gap-4 rounded-2xl border border-border bg-card p-6 md:p-8 text-left'}
     >
-      <input type="hidden" name="app" value="paisa" />
+      <input type="hidden" name="app" value={app} />
       <input type="hidden" name="source" value={source} />
       <label className={'flex flex-col gap-2'}>
         <span className={'text-sm font-medium'}>Email</span>
@@ -49,14 +71,14 @@ export function EarlyAccessForm({ source = 'website' }: { source?: string }) {
       </label>
       <label className={'flex flex-col gap-2'}>
         <span className={'text-sm font-medium'}>
-          Your banks or anything we should know <span className={'text-muted-foreground font-normal'}>(optional)</span>
+          {copy.noteLabel} <span className={'text-muted-foreground font-normal'}>(optional)</span>
         </span>
         <textarea
           className={`${input} h-auto min-h-[96px] py-3 resize-y`}
           name="note"
           maxLength={1000}
           rows={3}
-          placeholder={'e.g. HDFC, SBI and an ICICI credit card'}
+          placeholder={copy.notePlaceholder}
         />
       </label>
       {/* Honeypot: hidden from people, filled by bots. */}
@@ -80,11 +102,9 @@ export function EarlyAccessForm({ source = 'website' }: { source?: string }) {
         }
       >
         {pending && <LoaderCircle className={'h-5 w-5 animate-spin'} />}
-        {pending ? 'Joining…' : 'Get early access'}
+        {pending ? copy.pending : copy.button}
       </button>
-      <p className={'text-xs text-muted-foreground text-center'}>
-        We only use your email to send you Paisa. The app itself never goes online.
-      </p>
+      <p className={'text-xs text-muted-foreground text-center'}>{copy.footnote}</p>
     </form>
   );
 }

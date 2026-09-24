@@ -57,8 +57,8 @@ export const PricingTier: Tier[] = [
     name: 'Pro',
     id: 'pro',
     icon: '/assets/icons/price-tiers/pro-icon.svg',
-    price: '$0',
-    priceSuffix: 'forever',
+    price: '$7',
+    priceSuffix: 'per month',
     description:
       'Everything in Free, plus sync. Your links are stored on our servers so they can follow you to every device.',
     features: [
@@ -72,8 +72,8 @@ export const PricingTier: Tier[] = [
     featured: true,
     priceId: PRO_PRICE_ID,
     comingSoon: false,
-    monthlyPrice: '$0/month',
-    yearlyPrice: '$0/year',
+    monthlyPrice: '$7/month',
+    yearlyPrice: '$70/year',
     monthlyPriceId: PRO_PRICE_ID,
     yearlyPriceId: PRO_PRICE_ID,
   },

@@ -29,9 +29,9 @@ export function Footer() {
           <a className={linkClass} href={CHROME_STORE_URL} target={'_blank'} rel={'noreferrer'}>
             Chrome extension
           </a>
-          <a className={linkClass} href={ANDROID_BETA_URL}>
+          <Link className={linkClass} href={ANDROID_BETA_URL}>
             Android (testing)
-          </a>
+          </Link>
           <span className={'text-sm text-muted-foreground/70'}>iOS (coming later)</span>
           <Link className={linkClass} href={'/contact?app=linkverse&type=feature'}>
             Request a feature
