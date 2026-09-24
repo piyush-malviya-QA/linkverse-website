@@ -1,0 +1,37 @@
+/*
+ * Paisa's palette: the app's own deep emerald, on a near-black green. Layered
+ * over the shared dark tokens from globals.css, so every shadcn component and
+ * Tailwind colour utility picks it up without a second theme system.
+ */
+.dark.paisa {
+  --background: #050d09;
+  --foreground: #eef6f1;
+  --card: #0c1812;
+  --card-foreground: #eef6f1;
+  --popover: #0c1812;
+  --popover-foreground: #eef6f1;
+  --primary: #6ee7b7;
+  --primary-foreground: #04150d;
+  --secondary: #10b981;
+  --secondary-foreground: #ffffff;
+  --muted: #10201a;
+  --muted-foreground: #93aca0;
+  --accent: #10201a;
+  --accent-foreground: #eef6f1;
+  --border: #1a2e25;
+  --input: #1a2e25;
+  --ring: #10b981;
+}
+
+.paisa body {
+  background:
+    radial-gradient(900px 520px at 50% -120px, rgba(16, 185, 129, 0.18), transparent 70%),
+    radial-gradient(700px 400px at 100% 30%, rgba(52, 211, 153, 0.06), transparent 70%), var(--background);
+  background-repeat: no-repeat;
+  color: var(--foreground);
+  min-height: 100vh;
+}
+
+.paisa-font-display {
+  font-family: var(--font-display), var(--font-inter), sans-serif;
+}
