@@ -30,8 +30,9 @@ export default function PaisaPrivacyPage() {
   return (
     <PaisaLegal title={'Privacy Policy'} updated={'September 24, 2026'}>
       <p>
-        This Privacy Policy explains how the Paisa Android app (“Paisa”, “the app”), made by GeassForge (“we”, “us”),
-        handles your information. It applies to the app.
+        This Privacy Policy explains how the Paisa Android app (“Paisa”, “the app”) handles your information. Paisa
+        is built and operated by an independent developer trading as GeassForge — not a registered company —
+        referred to as “we” or “us” in this policy. It applies to the app.
       </p>
 
       <h2>The short version</h2>
@@ -182,6 +183,16 @@ export default function PaisaPrivacyPage() {
         These are stored in our database, hosted by our infrastructure provider Supabase. They are not sold, not shared
         for advertising and not connected to anything in the app. To have yours deleted, contact us.
       </p>
+      <p>
+        If UK or EU data protection law applies to you: our basis for using this data is your consent, which you can
+        withdraw at any time by asking us to delete it. We keep early-access details until the app launches and up to
+        12 months after, and contact-form details for as long as needed to resolve your query, typically up to 12
+        months. You can ask us to access, correct, restrict, or delete this data, or to receive it in a portable
+        format. Our hosting provider may process it outside the UK or the EEA; where that happens we rely on
+        appropriate safeguards such as Standard Contractual Clauses. If you are not satisfied with our response, you
+        can complain to your local data protection authority — in the UK, the Information Commissioner’s Office
+        (ico.org.uk).
+      </p>
 
       <h2>Children</h2>
       <p>Paisa is not directed at children and is meant for people who manage their own bank accounts.</p>
@@ -196,6 +207,12 @@ export default function PaisaPrivacyPage() {
       <p>
         Questions about this policy? Use the <Link href={'/contact?app=paisa'}>contact form</Link> or email us at{' '}
         <a href={`mailto:${SUPPORT_EMAIL}`}>{SUPPORT_EMAIL}</a>.
+      </p>
+      <p>
+        <strong>Grievance Officer (India).</strong> If you are in India, the individual developer behind Paisa acts
+        as Grievance Officer under the Digital Personal Data Protection Act, 2023 for any complaint about how your
+        personal data is handled. Reach them at the email above; grievances are acknowledged and addressed within
+        the timelines the Act requires.
       </p>
     </PaisaLegal>
   );
