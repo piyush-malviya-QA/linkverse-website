@@ -34,10 +34,10 @@ export function HeroSection() {
           </Link>
         </Button>
         <Button asChild={true} variant={'outline'} className={'h-12 px-5 text-base border-border'}>
-          <a href={ANDROID_BETA_URL}>
+          <Link href={ANDROID_BETA_URL}>
             <Smartphone className={'mr-2 h-5 w-5'} />
             Join the Android test
-          </a>
+          </Link>
         </Button>
       </div>
       <p className={'mt-6 text-sm text-muted-foreground'}>Free plan keeps your links on your device · Pro adds sync</p>

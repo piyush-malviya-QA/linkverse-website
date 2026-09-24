@@ -9,17 +9,18 @@ import { Footer } from '@/components/home/footer/footer';
 
 interface Props {
   children: ReactNode;
+  cta?: boolean;
 }
 
 // Shared chrome for LinkVerse marketing pages: the same background, header,
 // CTA band and footer as the landing page.
-export function SiteShell({ children }: Props) {
+export function SiteShell({ children, cta = true }: Props) {
   return (
     <div>
       <HomePageBackground />
       <Header />
       {children}
-      <CtaBand />
+      {cta && <CtaBand />}
       <Footer />
     </div>
   );

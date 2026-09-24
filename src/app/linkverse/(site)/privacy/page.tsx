@@ -59,6 +59,11 @@ export default function PrivacyPage() {
           devices in sync and let you see and sign out the devices on your account.
         </li>
         <li>
+          <strong>Android test signups.</strong> If you ask to join the Android test, we store the email address, the
+          optional name and note you give us, and which page you signed up from. We use them only to send you the test
+          invite and updates about it. Email us to be removed.
+        </li>
+        <li>
           <strong>Billing information.</strong> If you subscribe, payments are handled by Paddle, our merchant of
           record. We do not receive or store your full card details — only a subscription status and the identifiers
           needed to provide your plan.

@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import { PaisaShell } from '@/components/paisa/paisa-shell';
 import { PageHero, Section } from '@/components/paisa/primitives';
-import { EarlyAccessForm } from '@/components/paisa/early-access-form';
+import { EarlyAccessForm } from '@/components/forms/early-access-form';
 import { parseSource } from '@/utils/forms/options';
 
 export const metadata: Metadata = {
@@ -22,7 +22,7 @@ export default async function PaisaEarlyAccessPage({
         Paisa is almost ready. Leave your email and we&apos;ll send you the Android app as soon as it ships.
       </PageHero>
       <Section className={'mt-4 max-w-xl'}>
-        <EarlyAccessForm source={source ? `early-access-${source}` : 'early-access-page'} />
+        <EarlyAccessForm app={'paisa'} source={source ? `early-access-${source}` : 'early-access-page'} />
       </Section>
     </PaisaShell>
   );

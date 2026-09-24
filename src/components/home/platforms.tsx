@@ -40,7 +40,7 @@ export function Platforms() {
               yet — ask to join the test.
             </p>
             <Button asChild={true} variant={'outline'} className={'w-full border-border'}>
-              <a href={ANDROID_BETA_URL}>Join the Android test</a>
+              <Link href={ANDROID_BETA_URL}>Join the Android test</Link>
             </Button>
           </div>
         </div>
