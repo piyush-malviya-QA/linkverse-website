@@ -13,7 +13,7 @@ import {
   CreditCard,
   EyeOff,
   ArrowRight,
-  Mail,
+  Sparkles,
 } from 'lucide-react';
 import { PaisaShell } from '@/components/paisa/paisa-shell';
 import { Section, SectionHeading, IconCard, Panel, Pipeline, MoreLink, Chip } from '@/components/paisa/primitives';
@@ -216,15 +216,15 @@ export default function PaisaHome() {
             You never type a transaction — and nothing ever leaves your phone.
           </p>
           <div className={'mt-8 flex flex-col sm:flex-row gap-3 justify-center lg:justify-start'}>
-            <a
+            <Link
               href={PAISA_EARLY_ACCESS_URL}
               className={
                 'inline-flex h-12 items-center justify-center gap-2 rounded-lg bg-secondary px-6 text-base font-medium text-secondary-foreground hover:bg-secondary/90'
               }
             >
-              <Mail className={'h-5 w-5'} />
+              <Sparkles className={'h-5 w-5'} />
               Get early access
-            </a>
+            </Link>
             <Link
               href={'/paisa/how-it-works'}
               className={

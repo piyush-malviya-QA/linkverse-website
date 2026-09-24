@@ -7,13 +7,12 @@ import {
   BellRing,
   HeartPulse,
   RefreshCw,
-  Mail,
   MessageSquareText,
   WifiOff,
   Fingerprint,
   IndianRupee,
 } from 'lucide-react';
-import { SUPPORT_EMAIL } from '@/constants/links';
+import { ContactForm } from '@/components/forge/contact-form';
 import { EmberField } from '@/components/forge/ember-field';
 import { RevealObserver, TiltCard } from '@/components/forge/motion';
 
@@ -113,7 +112,7 @@ function Sigil({ className }: { className?: string }) {
   );
 }
 
-function Wordmark() {
+export function Wordmark() {
   return (
     <span className="forge-wordmark">
       <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
@@ -403,11 +402,10 @@ export function ForgeHome() {
             <h2 className="contact-title">
               Got an idea worth <em>forging?</em>
             </h2>
-            <p className="contact-lede">Feedback, partnerships, or a problem you wish a small tool would solve.</p>
-            <a className="btn btn--ember btn--lg" href={`mailto:${SUPPORT_EMAIL}`}>
-              <Mail size={18} />
-              {SUPPORT_EMAIL}
-            </a>
+            <p className="contact-lede">
+              A feature you want in LinkVerse or Paisa, an idea for a small tool, or something that went wrong.
+            </p>
+            <ContactForm source="forge-home" />
           </div>
         </section>
       </main>
@@ -421,7 +419,7 @@ export function ForgeHome() {
               <Link href="/paisa">Paisa</Link>
               <Link href="/linkverse/privacy">Privacy</Link>
               <Link href="/linkverse/terms">Terms</Link>
-              <a href={`mailto:${SUPPORT_EMAIL}`}>Contact</a>
+              <Link href="/contact">Contact</Link>
             </nav>
           </div>
           <p className="footer-giant" aria-hidden="true">
