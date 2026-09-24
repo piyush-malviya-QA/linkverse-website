@@ -16,13 +16,13 @@ export function Footer() {
         </div>
         <div className={'flex flex-col gap-3'}>
           <span className={'text-sm font-semibold'}>Product</span>
-          <Link className={'text-sm text-muted-foreground hover:text-foreground'} href={'/linkverse/features'}>
+          <Link className={'text-sm text-muted-foreground hover:text-foreground'} href={'/linkverse#features'}>
             Features
           </Link>
-          <Link className={'text-sm text-muted-foreground hover:text-foreground'} href={'/linkverse/how-it-works'}>
+          <Link className={'text-sm text-muted-foreground hover:text-foreground'} href={'/linkverse#how-it-works'}>
             How it works
           </Link>
-          <Link className={'text-sm text-muted-foreground hover:text-foreground'} href={'/linkverse/security'}>
+          <Link className={'text-sm text-muted-foreground hover:text-foreground'} href={'/linkverse#security'}>
             Security &amp; privacy
           </Link>
           <Link className={'text-sm text-muted-foreground hover:text-foreground'} href={'/linkverse#pricing'}>

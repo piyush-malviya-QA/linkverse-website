@@ -58,11 +58,11 @@ export function Faq() {
       </Accordion>
       <p className={'mt-8 text-center text-sm text-muted-foreground'}>
         More detail in{' '}
-        <Link className={'text-foreground underline underline-offset-4'} href={'/linkverse/how-it-works'}>
+        <Link className={'text-foreground underline underline-offset-4'} href={'/linkverse#how-it-works'}>
           How it works
         </Link>{' '}
         and{' '}
-        <Link className={'text-foreground underline underline-offset-4'} href={'/linkverse/security'}>
+        <Link className={'text-foreground underline underline-offset-4'} href={'/linkverse#security'}>
           Security &amp; privacy
         </Link>
         .
