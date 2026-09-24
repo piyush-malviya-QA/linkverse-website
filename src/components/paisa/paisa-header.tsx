@@ -35,14 +35,14 @@ export function PaisaHeader() {
           <Link href={'/'} className={'hidden lg:inline text-sm text-muted-foreground hover:text-foreground'}>
             GeassForge
           </Link>
-          <a
+          <Link
             href={PAISA_EARLY_ACCESS_URL}
             className={
               'hidden sm:inline-flex h-10 items-center rounded-lg bg-secondary px-4 text-sm font-medium text-secondary-foreground hover:bg-secondary/90'
             }
           >
             Get early access
-          </a>
+          </Link>
           <button
             type={'button'}
             className={'md:hidden inline-flex h-10 w-10 items-center justify-center rounded-lg border border-border'}
@@ -69,12 +69,12 @@ export function PaisaHeader() {
               {item.label}
             </Link>
           ))}
-          <a
+          <Link
             href={PAISA_EARLY_ACCESS_URL}
             className={'mt-1 rounded-lg bg-secondary px-4 py-3 text-[15px] font-medium text-secondary-foreground'}
           >
             Get early access
-          </a>
+          </Link>
         </div>
       )}
     </nav>

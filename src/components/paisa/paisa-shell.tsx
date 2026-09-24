@@ -1,17 +1,17 @@
 import Link from 'next/link';
 import { ReactNode } from 'react';
-import { Mail, ShieldCheck } from 'lucide-react';
-import { PAISA_EARLY_ACCESS_URL, SUPPORT_EMAIL } from '@/constants/links';
+import { Sparkles, ShieldCheck } from 'lucide-react';
+import { PAISA_EARLY_ACCESS_URL } from '@/constants/links';
 import { PaisaHeader } from '@/components/paisa/paisa-header';
 import { PaisaLogo, PAISA_NAV } from '@/components/paisa/paisa-nav';
 
 // Shared chrome for every /paisa page: header, closing call to action, footer.
-export function PaisaShell({ children }: { children: ReactNode }) {
+export function PaisaShell({ children, cta = true }: { children: ReactNode; cta?: boolean }) {
   return (
     <div>
       <PaisaHeader />
       <main>{children}</main>
-      <PaisaCta />
+      {cta && <PaisaCta />}
       <PaisaFooter />
     </div>
   );
@@ -36,15 +36,15 @@ function PaisaCta() {
           Paisa is coming to Android. Ask for early access and we&apos;ll send you the app as soon as it&apos;s ready.
         </p>
         <div className={'mt-8 flex flex-col sm:flex-row gap-4 items-center justify-center'}>
-          <a
+          <Link
             href={PAISA_EARLY_ACCESS_URL}
             className={
               'inline-flex h-12 items-center gap-2 rounded-lg bg-secondary px-6 text-base font-medium text-secondary-foreground hover:bg-secondary/90'
             }
           >
-            <Mail className={'h-5 w-5'} />
+            <Sparkles className={'h-5 w-5'} />
             Get early access
-          </a>
+          </Link>
           <Link
             href={'/paisa/security'}
             className={
@@ -81,10 +81,10 @@ function PaisaFooter() {
         </div>
         <div className={'flex flex-col gap-3'}>
           <span className={'text-sm font-semibold'}>Get Paisa</span>
-          <a className={'text-sm text-muted-foreground hover:text-foreground'} href={PAISA_EARLY_ACCESS_URL}>
+          <Link className={'text-sm text-muted-foreground hover:text-foreground'} href={PAISA_EARLY_ACCESS_URL}>
             Early access (Android)
-          </a>
-          <a className={'text-sm text-muted-foreground hover:text-foreground'} href={`mailto:${SUPPORT_EMAIL}`}>
+          </Link>
+          <a className={'text-sm text-muted-foreground hover:text-foreground'} href={'/contact?app=paisa'}>
             Contact
           </a>
         </div>

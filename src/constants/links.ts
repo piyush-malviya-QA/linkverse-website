@@ -11,6 +11,6 @@ export const SUPPORT_EMAIL = 'support@geassforge.com';
 // PLAY_STORE_URL once the listing is live. The iOS app is not available yet.
 export const ANDROID_BETA_URL = `mailto:${SUPPORT_EMAIL}?subject=${encodeURIComponent('LinkVerse Android testing')}`;
 
-// Paisa has no store listing yet, so its install call-to-action asks for early
-// access by email. Swap in the Play Store listing URL once it is live.
-export const PAISA_EARLY_ACCESS_URL = `mailto:${SUPPORT_EMAIL}?subject=${encodeURIComponent('Paisa early access')}`;
+// Paisa has no store listing yet, so its install call-to-action goes to the
+// early-access signup form. Swap in the Play Store listing URL once it is live.
+export const PAISA_EARLY_ACCESS_URL = '/paisa/early-access';

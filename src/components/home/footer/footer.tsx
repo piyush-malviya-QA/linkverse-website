@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { ANDROID_BETA_URL, CHROME_STORE_URL, SUPPORT_EMAIL } from '@/constants/links';
+import { ANDROID_BETA_URL, CHROME_STORE_URL } from '@/constants/links';
 import { LINKVERSE_NAV, LinkverseLogo } from '@/components/home/header/linkverse-nav';
 
 const linkClass = 'text-sm text-muted-foreground hover:text-foreground';
@@ -33,9 +33,12 @@ export function Footer() {
             Android (testing)
           </a>
           <span className={'text-sm text-muted-foreground/70'}>iOS (coming later)</span>
-          <a className={linkClass} href={`mailto:${SUPPORT_EMAIL}`}>
+          <Link className={linkClass} href={'/contact?app=linkverse&type=feature'}>
+            Request a feature
+          </Link>
+          <Link className={linkClass} href={'/contact?app=linkverse'}>
             Contact
-          </a>
+          </Link>
         </div>
         <div className={'flex flex-col gap-3'}>
           <span className={'text-sm font-semibold'}>Legal</span>
