@@ -82,6 +82,21 @@ export default function PrivacyPage() {
         <li>To maintain, secure, and improve the Service.</li>
       </ul>
 
+      <h2>Legal basis for processing (UK/EEA users)</h2>
+      <p>If UK or EU data protection law applies to you, our basis for processing depends on the purpose:</p>
+      <ul>
+        <li><strong>Providing the Service, and Pro sync</strong> — necessary to perform our contract with you.</li>
+        <li>
+          <strong>Billing, taxes and fraud prevention</strong> — necessary to perform our contract and to meet legal
+          obligations.
+        </li>
+        <li>
+          <strong>Account and security messages, and keeping the Service secure</strong> — our legitimate interest in
+          running a working, secure Service.
+        </li>
+        <li><strong>Android test signups</strong> — your consent, which you can withdraw at any time.</li>
+      </ul>
+
       <h2>How your data is stored and protected</h2>
       <p>
         On Free, your links are kept in the app’s own storage on your device, which your operating system keeps separate
@@ -91,11 +106,27 @@ export default function PrivacyPage() {
         the contents of your saved links for advertising.
       </p>
 
+      <h2>International transfers</h2>
+      <p>
+        Our infrastructure and payment providers may process data outside the country you’re in, including outside
+        the UK or the European Economic Area. Where that happens for UK or EEA users, we only use providers that
+        offer appropriate safeguards, such as the UK and EU Standard Contractual Clauses or an equivalent approved
+        transfer mechanism.
+      </p>
+
       <h2>Data sharing</h2>
       <p>
         We share information only with service providers who help us run the Service — such as our hosting,
         authentication, and payment (Paddle) providers — and only as needed to operate the Service or as required by
         law.
+      </p>
+
+      <h2>How long we keep your data</h2>
+      <p>
+        On Free, data lives on your device for as long as you keep it there. On Pro, we keep your account and synced
+        data while your account is active. If you delete your account, we delete your synced links and collections
+        from our servers within 30 days; any remaining copies in backups are purged within 90 days. Android test
+        signup details are kept until the test programme ends or you ask to be removed, whichever is sooner.
       </p>
 
       <h2>Your rights</h2>
@@ -104,6 +135,20 @@ export default function PrivacyPage() {
         also access, export, or delete the data stored on our servers from within the app or by contacting us. You can
         sign out of individual devices or all devices, and you can delete your account, which removes your saved links
         and collections from our servers.
+      </p>
+      <p>
+        If you are in the UK or the EEA, data protection law also gives you the right to ask us to correct
+        inaccurate data, restrict or object to certain processing, and receive your data in a portable format; where
+        we rely on your consent (such as Android test signups), you can withdraw it at any time. To exercise any of
+        these, email us at the address below. If you are not satisfied with our response, you can complain to your
+        local data protection authority — in the UK, the Information Commissioner’s Office (ico.org.uk).
+      </p>
+
+      <h2>Children</h2>
+      <p>
+        The Service is not directed at children. Creating a Pro account requires you to be old enough to consent to
+        data processing under the law of your country — in the EU this is 16 unless your country sets a lower age
+        down to 13, and in the UK it is 13. We do not knowingly collect data from anyone below that age.
       </p>
 
       <h2>App availability</h2>

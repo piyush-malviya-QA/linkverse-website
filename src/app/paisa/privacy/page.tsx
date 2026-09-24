@@ -183,6 +183,16 @@ export default function PaisaPrivacyPage() {
         These are stored in our database, hosted by our infrastructure provider Supabase. They are not sold, not shared
         for advertising and not connected to anything in the app. To have yours deleted, contact us.
       </p>
+      <p>
+        If UK or EU data protection law applies to you: our basis for using this data is your consent, which you can
+        withdraw at any time by asking us to delete it. We keep early-access details until the app launches and up to
+        12 months after, and contact-form details for as long as needed to resolve your query, typically up to 12
+        months. You can ask us to access, correct, restrict, or delete this data, or to receive it in a portable
+        format. Our hosting provider may process it outside the UK or the EEA; where that happens we rely on
+        appropriate safeguards such as Standard Contractual Clauses. If you are not satisfied with our response, you
+        can complain to your local data protection authority — in the UK, the Information Commissioner’s Office
+        (ico.org.uk).
+      </p>
 
       <h2>Children</h2>
       <p>Paisa is not directed at children and is meant for people who manage their own bank accounts.</p>
