@@ -1299,3 +1299,50 @@ html:not(.forge-js) .process-line-fill {
     scroll-behavior: auto;
   }
 }
+
+/* ——— Paisa (product № 02): the same card, in Paisa's emerald ——— */
+@media (min-width: 1000px) {
+  .product--wide {
+    grid-column: 1 / -1;
+  }
+}
+.product-link--emerald::before {
+  background: radial-gradient(520px circle at var(--mx) var(--my), rgba(16, 185, 129, 0.16), transparent 60%);
+}
+.product-link--emerald::after {
+  background: conic-gradient(
+    from var(--angle, 0deg),
+    transparent 0 70%,
+    #10b981 80%,
+    var(--f-ember) 90%,
+    transparent 100%
+  );
+}
+.product-link--emerald:hover {
+  box-shadow: 0 40px 120px -40px rgba(16, 185, 129, 0.45);
+}
+.product-link--emerald .product-name {
+  background: linear-gradient(100deg, #fff, #a7f3d0 60%, #10b981);
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+.product-link--emerald .product-features svg {
+  color: #6ee7b7;
+}
+.orbit--emerald .orbit-ring {
+  border-color: rgba(110, 231, 183, 0.16);
+}
+.orbit--emerald .orbit-ring--b {
+  border-color: rgba(255, 106, 31, 0.2);
+  box-shadow: inset 0 0 60px rgba(16, 185, 129, 0.15);
+}
+.orbit--emerald .orbit-chip {
+  border-color: rgba(110, 231, 183, 0.25);
+  color: #d1fae5;
+}
+.orbit--emerald .orbit-core {
+  background: radial-gradient(circle, rgba(16, 185, 129, 0.35), transparent 70%);
+}
+.orbit--emerald .orbit-core img {
+  box-shadow: 0 20px 60px -10px rgba(16, 185, 129, 0.8);
+}
