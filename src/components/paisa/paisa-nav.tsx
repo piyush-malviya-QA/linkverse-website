@@ -8,6 +8,7 @@ export const PAISA_NAV = [
   { href: '/paisa/features', label: 'Features' },
   { href: '/paisa/how-it-works', label: 'How it works' },
   { href: '/paisa/security', label: 'Security' },
+  { href: '/paisa/download', label: 'Download' },
 ];
 
 export function PaisaLogo() {
