@@ -17,6 +17,21 @@ export function PaisaShell({ children, cta = true }: { children: ReactNode; cta?
   );
 }
 
+// A privacy policy or terms page: plain readable prose inside the Paisa chrome.
+export function PaisaLegal({ title, updated, children }: { title: string; updated: string; children: ReactNode }) {
+  return (
+    <PaisaShell cta={false}>
+      <article className={'mx-auto max-w-3xl px-[16px] md:px-[32px] mt-10 md:mt-16'}>
+        <h1 className={'paisa-font-display text-[36px] leading-[42px] tracking-[-0.8px] font-semibold'}>{title}</h1>
+        <p className={'mt-3 text-sm text-muted-foreground'}>Last updated: {updated}</p>
+        <div className={'legal-prose mt-10 flex flex-col gap-6 text-[15px] leading-7 text-muted-foreground'}>
+          {children}
+        </div>
+      </article>
+    </PaisaShell>
+  );
+}
+
 function PaisaCta() {
   return (
     <section className={'mx-auto max-w-7xl px-[16px] md:px-[32px] mt-28'}>
@@ -89,12 +104,18 @@ function PaisaFooter() {
           </a>
         </div>
         <div className={'flex flex-col gap-3'}>
-          <span className={'text-sm font-semibold'}>GeassForge</span>
+          <span className={'text-sm font-semibold'}>More</span>
           <Link className={'text-sm text-muted-foreground hover:text-foreground'} href={'/'}>
             Studio home
           </Link>
           <Link className={'text-sm text-muted-foreground hover:text-foreground'} href={'/linkverse'}>
             LinkVerse
+          </Link>
+          <Link className={'text-sm text-muted-foreground hover:text-foreground'} href={'/paisa/privacy'}>
+            Privacy policy
+          </Link>
+          <Link className={'text-sm text-muted-foreground hover:text-foreground'} href={'/paisa/terms'}>
+            Terms of use
           </Link>
         </div>
       </div>
