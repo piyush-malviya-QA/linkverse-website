@@ -16,7 +16,7 @@ export default async function LoginPage() {
   return (
     <div>
       <LoginGradient />
-      <Header />
+      <Header light />
       <div className={'flex flex-col'}>
         <div
           className={
