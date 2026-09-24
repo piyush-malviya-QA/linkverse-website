@@ -12,7 +12,7 @@ export const metadata: Metadata = {
   metadataBase: new URL('https://geassforge.com'),
   title: 'LinkVerse — Your personal universe of saved links',
   description:
-    'LinkVerse keeps every link you save organized, searchable, and always alive. Save in one click from your browser or phone, auto-fetch rich previews, monitor dead links, get resurface reminders, and sync across all your devices.',
+    'LinkVerse keeps every link you save organized, searchable, and always alive. Save in one click from your browser or phone, auto-fetch rich previews, monitor dead links and get resurface reminders. Free keeps your links on your device; Pro syncs them across all your devices.',
   keywords: [
     'bookmark manager',
     'save links',
@@ -25,7 +25,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: 'LinkVerse — Your personal universe of saved links',
     description:
-      'Save in one click, organize with collections and tags, monitor dead links, get resurface reminders, and sync everywhere.',
+      'Save in one click, organize with collections and tags, monitor dead links, get resurface reminders, and sync everywhere with Pro.',
     url: 'https://geassforge.com',
     siteName: 'LinkVerse',
     type: 'website',
@@ -34,7 +34,7 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title: 'LinkVerse — Your personal universe of saved links',
     description:
-      'Save in one click, organize with collections and tags, monitor dead links, get resurface reminders, and sync everywhere.',
+      'Save in one click, organize with collections and tags, monitor dead links, get resurface reminders, and sync everywhere with Pro.',
   },
 };
 

@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import Image from 'next/image';
-import { CircleCheck } from 'lucide-react';
+import { CircleCheck, Info } from 'lucide-react';
 import { useState } from 'react';
 import { PricingTier } from '@/constants/pricing-tier';
 import { Button } from '@/components/ui/button';
@@ -92,6 +92,24 @@ export function Pricing() {
             </div>
           );
         })}
+      </div>
+      <div
+        role={'note'}
+        className={
+          'mt-8 flex gap-3 rounded-2xl border border-[#FBBF24]/40 bg-[#FBBF24]/10 p-5 text-[15px] leading-6 text-muted-foreground'
+        }
+      >
+        <Info className={'mt-0.5 h-5 w-5 shrink-0 text-[#FBBF24]'} />
+        <p>
+          <span className={'font-semibold text-foreground'}>Where your links are stored.</span> On Free, the links you
+          save stay on your device only — they are never sent to our servers, and they don&apos;t sync. When you
+          subscribe to Pro, your links, collections, tags and reminder progress are uploaded to and stored on our
+          servers so we can sync them across your devices and the web library. See our{' '}
+          <Link className={'text-foreground underline underline-offset-4'} href={'/linkverse/privacy'}>
+            Privacy Policy
+          </Link>
+          .
+        </p>
       </div>
     </div>
   );

@@ -19,7 +19,7 @@ import { Flow, Pipeline, FlowStep } from '@/components/marketing/flow';
 export const metadata: Metadata = {
   title: 'How it works — LinkVerse',
   description:
-    'A walkthrough of LinkVerse: how saving works from the share sheet, Add Link and bookmark import, what happens to every link, how resurface reminders and dead-link checks work, and how sync keeps your devices together.',
+    'A walkthrough of LinkVerse: how saving works from the share sheet, Add Link and bookmark import, what happens to every link, how resurface reminders and dead-link checks work, and how Pro sync keeps your devices together.',
 };
 
 const quickSave: FlowStep[] = [
@@ -52,7 +52,7 @@ const quickSave: FlowStep[] = [
   },
   {
     title: 'Finishing touches, automatically',
-    body: 'If you saved before the full preview arrived, your link is quietly upgraded with it. The reminder is scheduled and the link syncs to your other devices.',
+    body: 'If you saved before the full preview arrived, your link is quietly upgraded with it. The reminder is scheduled and, on Pro, the link syncs to your other devices.',
   },
 ];
 
@@ -170,15 +170,15 @@ export default function HowItWorksPage() {
       {/* Getting started */}
       <section className={'mx-auto max-w-7xl px-[32px] mt-24'}>
         <SectionHeading id={'start'} eyebrow={'Getting started'} title={'Up and running in a minute'}>
-          No account required to start — sign in whenever you want sync.
+          No account required on Free — your links stay on your device. Sync comes with Pro.
         </SectionHeading>
         <div className={'mt-12 grid grid-cols-1 md:grid-cols-3 gap-6'}>
           <IconCard icon={<Download className={'h-5 w-5'} />} title={'1. Install and take the tour'}>
             A short tour shows saving, collections, search, reminders and dead-link checks.
           </IconCard>
-          <IconCard icon={<UserRound className={'h-5 w-5'} />} title={'2. Sign in — or skip'}>
-            Create an account with email and a strong password to sync, or tap <em>Skip for now</em> and use everything
-            locally. Anything you saved moves into your account when you sign in later.
+          <IconCard icon={<UserRound className={'h-5 w-5'} />} title={'2. Stay on Free — or go Pro'}>
+            Tap <em>Skip for now</em> and use LinkVerse locally: on Free your links are stored only on this device. To
+            sync, create an account and subscribe to Pro — anything you already saved is then uploaded to your account.
           </IconCard>
           <IconCard icon={<Share2 className={'h-5 w-5'} />} title={'3. Share your first link'}>
             From any app, tap Share → LinkVerse. That’s it — you’ve started your library.
@@ -237,7 +237,7 @@ export default function HowItWorksPage() {
                   title: 'Polish',
                   body: 'Placeholder titles like “Just a moment…” rejected; the sharpest image and icon chosen.',
                 },
-                { title: 'Store & sync', body: 'Saved on your device first, then synced to your account.' },
+                { title: 'Store & sync', body: 'Saved on your device. On Pro, then synced to your account.' },
               ]}
             />
           </div>
@@ -340,8 +340,9 @@ export default function HowItWorksPage() {
 
       {/* Sync */}
       <section className={'mx-auto max-w-7xl px-[32px] mt-28'}>
-        <SectionHeading id={'sync'} eyebrow={'Sync'} title={'Offline first, synced everywhere'}>
-          Your device is always the source of speed; your account keeps every device in step.
+        <SectionHeading id={'sync'} eyebrow={'Sync · Pro'} title={'Offline first, synced everywhere with Pro'}>
+          On Free, your library lives only on your device and never reaches our servers. On Pro, your device is still
+          the source of speed, and your account on our servers keeps every device in step.
         </SectionHeading>
         <div className={'mt-12 grid grid-cols-1 lg:grid-cols-2 gap-6 items-start'}>
           <Flow title={'From one device to all of them'} steps={syncFlow} />
@@ -375,7 +376,7 @@ export default function HowItWorksPage() {
       <section className={'mx-auto max-w-7xl px-[32px] mt-28'}>
         <Panel>
           <SectionHeading id={'web'} eyebrow={'Web library'} title={'Your whole library, in the browser'}>
-            Sign in on the web to manage everything on a big screen.
+            Pro subscribers can sign in on the web to manage everything on a big screen.
           </SectionHeading>
           <div className={'mt-12 grid grid-cols-1 md:grid-cols-3 gap-6'}>
             <div className={'rounded-2xl border border-border bg-background/40 p-6'}>
