@@ -25,9 +25,13 @@ function field(formData: FormData, name: string, max: number): string {
 }
 
 // Hidden field that people never see; bots that fill every input trip it.
-// Pretend success so they don't retry.
+// Pretend success so they don't retry. The name is deliberately meaningless:
+// a name like "company" gets filled by browser/password-manager autofill,
+// which silently dropped real submissions.
 function isBot(formData: FormData) {
-  return field(formData, 'company', 200) !== '';
+  if (field(formData, 'lv_hp_check', 200) === '') return false;
+  console.warn('form honeypot tripped; submission discarded');
+  return true;
 }
 
 function isOneOf<T extends string>(list: readonly T[], value: string): value is T {

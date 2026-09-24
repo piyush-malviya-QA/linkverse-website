@@ -62,7 +62,7 @@ export function EarlyAccessForm({ source = 'website' }: { source?: string }) {
       {/* Honeypot: hidden from people, filled by bots. */}
       <input
         className={'absolute -left-[10000px] h-px w-px opacity-0'}
-        name="company"
+        name="lv_hp_check"
         tabIndex={-1}
         autoComplete="off"
         aria-hidden="true"
