@@ -12,6 +12,11 @@ import {
   type FormState,
 } from '@/utils/forms/options';
 
+const SERVER_ERROR: FormState = {
+  status: 'error',
+  message: 'Something went wrong on our side. Please try again in a moment.',
+};
+
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 function field(formData: FormData, name: string, max: number): string {
@@ -44,24 +49,30 @@ export async function submitContact(_prev: FormState, formData: FormData): Promi
   if (!EMAIL_RE.test(email)) return { status: 'error', message: 'Enter a valid email so we can reply.' };
   if (message.length < 5) return { status: 'error', message: 'Tell us a little more in the message.' };
 
-  const userAgent = ((await headers()).get('user-agent') ?? '').slice(0, 512);
-  const { error } = await createAdminClient()
-    .from('contact_submissions')
-    .insert({
-      category: category satisfies ContactCategory,
-      app: app satisfies ContactApp,
-      name: name || null,
-      email,
-      message,
-      source,
-      user_agent: userAgent || null,
-    });
+  try {
+    const userAgent = ((await headers()).get('user-agent') ?? '').slice(0, 512);
+    const { error } = await createAdminClient()
+      .from('contact_submissions')
+      .insert({
+        category: category satisfies ContactCategory,
+        app: app satisfies ContactApp,
+        name: name || null,
+        email,
+        message,
+        source,
+        user_agent: userAgent || null,
+      });
 
-  if (error) {
-    console.error('contact_submissions insert failed:', error);
-    return { status: 'error', message: 'Something went wrong on our side. Please try again in a moment.' };
+    if (error) {
+      console.error('contact_submissions insert failed:', error);
+      return SERVER_ERROR;
+    }
+    return { status: 'success' };
+  } catch (err) {
+    // Don't let a config or network failure crash the page; show the form's error instead.
+    console.error('submitContact failed:', err);
+    return SERVER_ERROR;
   }
-  return { status: 'success' };
 }
 
 export async function submitEarlyAccess(_prev: FormState, formData: FormData): Promise<FormState> {
@@ -76,14 +87,19 @@ export async function submitEarlyAccess(_prev: FormState, formData: FormData): P
   if (!isOneOf(EARLY_ACCESS_APPS, app)) return { status: 'error', message: 'Unknown app.' };
   if (!EMAIL_RE.test(email)) return { status: 'error', message: 'Enter a valid email address.' };
 
-  const { error } = await createAdminClient()
-    .from('early_access_signups')
-    .insert({ app: app satisfies EarlyAccessApp, email, name: name || null, note: note || null, source });
+  try {
+    const { error } = await createAdminClient()
+      .from('early_access_signups')
+      .insert({ app: app satisfies EarlyAccessApp, email, name: name || null, note: note || null, source });
 
-  // 23505 = unique violation: this email already asked for this app. Treat it as success.
-  if (error && error.code !== '23505') {
-    console.error('early_access_signups insert failed:', error);
-    return { status: 'error', message: 'Something went wrong on our side. Please try again in a moment.' };
+    // 23505 = unique violation: this email already asked for this app. Treat it as success.
+    if (error && error.code !== '23505') {
+      console.error('early_access_signups insert failed:', error);
+      return SERVER_ERROR;
+    }
+    return { status: 'success' };
+  } catch (err) {
+    console.error('submitEarlyAccess failed:', err);
+    return SERVER_ERROR;
   }
-  return { status: 'success' };
 }
