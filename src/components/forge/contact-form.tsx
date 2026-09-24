@@ -91,7 +91,7 @@ export function ContactForm({
       </label>
 
       {/* Honeypot: hidden from people, filled by bots. */}
-      <input className="cf-hp" name="company" tabIndex={-1} autoComplete="off" aria-hidden="true" />
+      <input className="cf-hp" name="lv_hp_check" tabIndex={-1} autoComplete="off" aria-hidden="true" />
       <input type="hidden" name="source" value={source} />
 
       {state.status === 'error' && (
