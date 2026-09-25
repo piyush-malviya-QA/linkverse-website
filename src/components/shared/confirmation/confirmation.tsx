@@ -8,9 +8,10 @@ interface Props {
   description: ReactNode;
   onClose: (open: boolean) => void;
   onConfirm: () => void;
+  confirmLabel?: ReactNode;
 }
 
-export function Confirmation({ isOpen, onClose, title, description, onConfirm }: Props) {
+export function Confirmation({ isOpen, onClose, title, description, onConfirm, confirmLabel }: Props) {
   return (
     <Dialog open={isOpen} onOpenChange={onClose}>
       <DialogContent>
@@ -24,7 +25,7 @@ export function Confirmation({ isOpen, onClose, title, description, onConfirm }:
               Close
             </Button>
             <Button onClick={() => onConfirm()} variant={'destructive'}>
-              Cancel subscription
+              {confirmLabel ?? 'Cancel subscription'}
             </Button>
           </div>
         </div>

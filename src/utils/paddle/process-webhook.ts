@@ -11,6 +11,8 @@ import {
 import { createClient } from '@/utils/supabase/server-internal';
 import { getPaddleInstance } from '@/utils/paddle/get-paddle-instance';
 
+const FOREIGN_KEY_VIOLATION = '23503';
+
 export class ProcessWebhook {
   async processEvent(eventData: EventEntity) {
     switch (eventData.eventType) {
@@ -45,6 +47,11 @@ export class ProcessWebhook {
       })
       .select();
 
+    // delete-account removes the customer row right after canceling, so the
+    // cancellation webhook has nothing to attach to. Only swallow that case:
+    // an active subscription arriving before its customer.created must still
+    // fail so Paddle retries it.
+    if (error?.code === FOREIGN_KEY_VIOLATION && eventData.data.status === 'canceled') return;
     if (error) throw error;
   }
 

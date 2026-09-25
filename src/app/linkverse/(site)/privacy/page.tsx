@@ -10,7 +10,7 @@ export const metadata: Metadata = {
 
 export default function PrivacyPage() {
   return (
-    <LegalShell title={'Privacy Policy'} updated={'September 24, 2026'}>
+    <LegalShell title={'Privacy Policy'} updated={'September 25, 2026'}>
       <p>
         This Privacy Policy explains how LinkVerse (“we”, “us”) collects, uses, and protects your information when you
         use the LinkVerse browser extension, Android app, and website (together, the “Service”). LinkVerse is built and
@@ -134,7 +134,10 @@ export default function PrivacyPage() {
         On Free, your data is on your device, and you can export or delete it from the app at any time. On Pro, you can
         also access, export, or delete the data stored on our servers from within the app or by contacting us. You can
         sign out of individual devices or all devices, and you can delete your account, which removes your saved links
-        and collections from our servers.
+        and collections from our servers. You can delete your account from the app’s settings, from the extension’s
+        account settings, or on the web at{' '}
+        <a href={'/linkverse/dashboard/delete-account'}>geassforge.com/linkverse/dashboard/delete-account</a> after
+        signing in. Deleting your account also cancels any active LinkVerse Pro subscription immediately.
       </p>
       <p>
         If you are in the UK or the EEA, data protection law also gives you the right to ask us to correct
