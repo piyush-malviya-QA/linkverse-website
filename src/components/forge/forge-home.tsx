@@ -8,7 +8,7 @@ import {
   HeartPulse,
   RefreshCw,
   MessageSquareText,
-  WifiOff,
+  ServerOff,
   Fingerprint,
   IndianRupee,
 } from 'lucide-react';
@@ -66,7 +66,7 @@ const LINKVERSE_FEATURES = [
 
 const PAISA_FEATURES = [
   { icon: MessageSquareText, label: 'Bank SMS logged automatically' },
-  { icon: WifiOff, label: 'No internet permission, ever' },
+  { icon: ServerOff, label: 'Your money data never leaves the phone' },
   { icon: Fingerprint, label: 'Encrypted, behind your fingerprint' },
 ];
 
@@ -306,7 +306,7 @@ export function ForgeHome() {
                       </li>
                     ))}
                   </ul>
-                  <p className="product-platforms">Android · Offline · Encrypted</p>
+                  <p className="product-platforms">Android · On-device · Encrypted</p>
                   <span className="product-cta">
                     Explore Paisa <ArrowUpRight size={18} />
                   </span>

@@ -6,7 +6,7 @@ import { SUPPORT_EMAIL } from '@/constants/links';
 export const metadata: Metadata = {
   title: 'Privacy Policy — Paisa',
   description:
-    'How the Paisa Android app handles your SMS and financial information: everything stays on your phone, encrypted, and nothing is collected by us.',
+    'How the Paisa Android app handles your SMS and financial information: everything stays on your phone, encrypted, nothing is collected by us, and the only internet use is an update check and exchange rates.',
 };
 
 const permissions = [
@@ -15,6 +15,10 @@ const permissions = [
     'Reads your inbox once to find your accounts, and re-reads newer messages to catch any the phone missed.',
   ],
   ['RECEIVE_SMS', 'Reads each new SMS as it arrives so bank transactions are logged automatically.'],
+  [
+    'INTERNET',
+    'Used only for the update check and exchange-rate lookups described under “Internet access”. Nothing about your money is sent.',
+  ],
   [
     'USE_BIOMETRIC',
     'Lets you unlock Paisa with your fingerprint. Android checks the fingerprint; Paisa never sees it.',
@@ -28,7 +32,7 @@ const permissions = [
 
 export default function PaisaPrivacyPage() {
   return (
-    <PaisaLegal title={'Privacy Policy'} updated={'September 24, 2026'}>
+    <PaisaLegal title={'Privacy Policy'} updated={'September 26, 2026'}>
       <p>
         This Privacy Policy explains how the Paisa Android app (“Paisa”, “the app”) handles your information. Paisa
         is built and operated by an independent developer trading as GeassForge — not a registered company —
@@ -38,8 +42,8 @@ export default function PaisaPrivacyPage() {
       <h2>The short version</h2>
       <ul>
         <li>
-          <strong>We collect nothing.</strong> Paisa has no internet permission, no account and no server. We never
-          receive your messages, balances or transactions.
+          <strong>We collect nothing.</strong> Paisa has no account, no analytics and no server that holds your data.
+          We never receive your messages, balances or transactions.
         </li>
         <li>
           <strong>Everything stays on your phone,</strong> in an encrypted database that only the app on that phone can
@@ -48,6 +52,11 @@ export default function PaisaPrivacyPage() {
         <li>
           <strong>Nothing is shared</strong> unless you choose to share a diagnostics file yourself, and even then the
           numbers in it are masked.
+        </li>
+        <li>
+          <strong>Two small internet requests.</strong> Paisa goes online only to check for a newer version and to fetch
+          an exchange rate when a card is charged in a foreign currency. Neither sends any financial data, SMS content or
+          personal information.
         </li>
       </ul>
 
@@ -109,13 +118,56 @@ export default function PaisaPrivacyPage() {
 
       <h2>What we collect</h2>
       <p>
-        Nothing. Paisa does not ask Android for internet access, so it cannot send data anywhere. It contains no
-        advertising, analytics or crash-reporting software, and there is no Paisa account. We do not sell, rent or share
-        your data, because we never have it.
+        Nothing. Paisa contains no advertising, analytics or crash-reporting software, uses no advertising ID or cookies,
+        and there is no Paisa account. We do not sell, rent or share your data, because we never have it.
+      </p>
+
+      <h2>Internet access</h2>
+      <p>
+        Paisa connects to the internet for two purposes only. No financial data, SMS content, transaction history or
+        personal information is ever sent in either.
+      </p>
+      <ul>
+        <li>
+          <strong>Update check.</strong> When you unlock the app, it asks Paisa’s download server (a file hosted on
+          Vercel for geassforge.com) whether a newer version exists. This is a single request with no body and no
+          parameters, and no cookies, account, device ID or advertising ID. What comes back is the latest version
+          number, a link to the download page and release notes; the comparison happens on your phone. If a newer
+          version exists, Paisa shows a notice, and “View release” opens{' '}
+          <Link href={'/paisa/download'}>geassforge.com/paisa/download</Link> in your browser. The app never downloads or
+          installs anything by itself. You can turn this off in Setup → Updates → “Check for updates”; it is on by
+          default.
+        </li>
+        <li>
+          <strong>Exchange rates.</strong> When a card is charged in a foreign currency (for example USD or EUR), Paisa
+          fetches that day’s European Central Bank reference rate from Frankfurter (api.frankfurter.dev), a free,
+          open-source third-party service, so it can count the charge in rupees. The request contains only a currency
+          code and a date. Amounts, merchants, card or account numbers, balances and SMS text are never sent. This only
+          happens when such a charge exists — never if all your transactions are in rupees — and it cannot be turned off,
+          because without it a foreign charge would be counted as rupees. If the lookup fails, the transaction shows as
+          “not in ₹ yet” and Paisa tries again later.
+        </li>
+      </ul>
+      <p>
+        Like any internet request, these reveal your IP address and the time of the request to the service that answers
+        it, and identify the app as “Paisa”. Some earlier builds of Paisa also sent the phone model and Android version
+        in these requests. Vercel and Frankfurter handle that connection data under their own privacy policies; we do
+        not combine it with anything else, and Paisa itself keeps no record of it.
+      </p>
+
+      <h2>Links that open in your browser</h2>
+      <p>
+        Two buttons in Paisa open a page on this website in your phone’s browser: “View release” in the update notice,
+        and Setup → Feedback &amp; support, which opens our <Link href={'/contact?app=paisa'}>contact form</Link>. The
+        app itself sends nothing through these links. Once the page is open, it is covered by the “This website’s forms”
+        section below.
       </p>
 
       <h2>When information leaves your phone</h2>
-      <p>Only when you choose to share it:</p>
+      <p>
+        Apart from the two requests described under “Internet access”, which carry no information about you or your
+        money, only when you choose to share it:
+      </p>
       <ul>
         <li>
           <strong>Diagnostics file.</strong> From Setup → Message log you can share a file to report a message the app

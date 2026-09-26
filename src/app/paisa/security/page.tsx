@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import {
-  WifiOff,
+  ServerOff,
+  Globe,
   UserX,
   CloudOff,
   ImageOff,
@@ -33,21 +34,21 @@ import { SUPPORT_EMAIL } from '@/constants/links';
 export const metadata: Metadata = {
   title: 'Security & privacy — Paisa',
   description:
-    'How Paisa protects your bank messages and balances: no internet permission, an encrypted SQLCipher database with a Keystore-held key, fingerprint or PIN lock, screenshot blocking and redacted diagnostics.',
+    'How Paisa protects your bank messages and balances: nothing about your money is ever sent, an encrypted SQLCipher database with a Keystore-held key, fingerprint or PIN lock, screenshot blocking and redacted diagnostics.',
 };
 
-const i = (C: typeof WifiOff) => <C className={'h-5 w-5'} />;
+const i = (C: typeof Globe) => <C className={'h-5 w-5'} />;
 
 const offline = [
   {
-    icon: i(WifiOff),
-    title: 'No internet permission',
-    body: 'Paisa’s Android manifest does not ask for internet access, so the app has no way to send anything off your phone.',
+    icon: i(ServerOff),
+    title: 'Your money data never goes online',
+    body: 'SMS, transactions, balances, accounts and card numbers are never sent anywhere. Paisa goes online only for an update check and exchange rates.',
   },
   {
     icon: i(UserX),
     title: 'No account, no server',
-    body: 'There is nothing to sign up for and nowhere for your data to go. No ads, analytics or crash-reporting SDKs are built in.',
+    body: 'There is nothing to sign up for and no server that holds your data. No ads, analytics, crash-reporting SDKs, advertising IDs or cookies.',
   },
   {
     icon: i(CloudOff),
@@ -151,9 +152,25 @@ const keyFlow: FlowStep[] = [
   },
 ];
 
+const network = [
+  [
+    'Update check',
+    'When you unlock Paisa, one request asks geassforge.com’s download server (on Vercel) for the latest version number. No body, no parameters, no cookies or IDs. The comparison happens on the phone, and nothing is downloaded or installed. Turn it off in Setup → Updates.',
+  ],
+  [
+    'Exchange rates',
+    'Only when a card is charged in a foreign currency: Paisa asks Frankfurter (api.frankfurter.dev) for that day’s European Central Bank rate, sending just the currency code and date — e.g. USD on 2026-09-25. Never amounts, merchants or card numbers.',
+  ],
+  [
+    'What the servers see',
+    'Your IP address, the time, and that the request came from “Paisa” — as with any internet request. Nothing else.',
+  ],
+];
+
 const permissions = [
   ['Read SMS', 'Find your accounts once, and catch up on messages the phone missed.'],
   ['Receive SMS', 'Log each new bank message as it arrives.'],
+  ['Internet', 'Only for the update check and exchange rates described above.'],
   ['Use biometrics', 'Unlock with your fingerprint.'],
   ['Notifications (optional)', 'Tell you when you cross a budget. Created on the phone.'],
   ['Ignore battery optimisation (optional)', 'Ask Android not to stop Paisa in the background. Opens a system screen.'],
@@ -168,7 +185,7 @@ export default function PaisaSecurityPage() {
       </PageHero>
       <SubNav
         items={[
-          { href: '#offline', label: 'Offline by design' },
+          { href: '#offline', label: 'Private by design' },
           { href: '#storage', label: 'Encryption' },
           { href: '#lock', label: 'App lock' },
           { href: '#screen', label: 'On screen' },
@@ -178,7 +195,7 @@ export default function PaisaSecurityPage() {
       />
 
       <Section>
-        <SectionHeading id={'offline'} eyebrow={'Offline by design'} title={'Nothing to leak, nowhere to leak it'} />
+        <SectionHeading id={'offline'} eyebrow={'Private by design'} title={'Nothing to leak, nowhere to leak it'} />
         <div className={'mt-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6'}>
           {offline.map((x) => (
             <IconCard key={x.title} icon={x.icon} title={x.title}>
@@ -186,6 +203,23 @@ export default function PaisaSecurityPage() {
             </IconCard>
           ))}
         </div>
+        <Panel className={'mt-8 max-w-3xl mx-auto p-0 md:p-0 overflow-hidden'}>
+          <div className={'flex items-center gap-3 border-b border-border px-6 py-4'}>
+            <span className={'text-primary'}>{i(Globe)}</span>
+            <span className={'font-semibold text-[15px]'}>The only two times Paisa goes online</span>
+          </div>
+          <dl>
+            {network.map(([name, why]) => (
+              <div
+                key={name}
+                className={'grid gap-1 sm:grid-cols-[220px_1fr] border-b border-border last:border-b-0 px-6 py-4'}
+              >
+                <dt className={'font-semibold text-[15px]'}>{name}</dt>
+                <dd className={'text-sm leading-6 text-muted-foreground'}>{why}</dd>
+              </div>
+            ))}
+          </dl>
+        </Panel>
       </Section>
 
       <Section className={'mt-28'}>
@@ -228,7 +262,7 @@ export default function PaisaSecurityPage() {
 
       <Section className={'mt-28'}>
         <SectionHeading id={'permissions'} eyebrow={'Permissions'} title={'Every permission, and why'}>
-          Paisa never sends SMS, never places calls and never asks for internet.
+          Paisa never sends SMS, never places calls, and uses the internet only for the two requests above.
         </SectionHeading>
         <Panel className={'mt-12 max-w-3xl mx-auto p-0 md:p-0 overflow-hidden'}>
           <dl>

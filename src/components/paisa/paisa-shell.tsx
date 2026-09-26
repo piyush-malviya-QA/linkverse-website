@@ -83,7 +83,7 @@ function PaisaFooter() {
         <div className={'col-span-2 md:col-span-1 flex flex-col gap-4'}>
           <PaisaLogo />
           <p className={'text-sm leading-6 text-muted-foreground max-w-[260px]'}>
-            Your bank SMS, turned into a private money tracker. Android only. Nothing leaves your phone.
+            Your bank SMS, turned into a private money tracker. Android only. Your money data never leaves your phone.
           </p>
         </div>
         <div className={'flex flex-col gap-3'}>

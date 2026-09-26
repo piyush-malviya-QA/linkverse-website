@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import {
   MessageSquareText,
-  WifiOff,
+  ServerOff,
   Lock,
   Fingerprint,
   Scale,
@@ -24,7 +24,7 @@ const BANKS = ['HDFC', 'ICICI', 'SBI', 'SBI Card', 'Kotak', 'Axis', 'UCO'];
 const steps = [
   {
     title: 'Allow SMS access',
-    body: 'Paisa asks for two permissions: read SMS and receive SMS. Nothing else, and never internet.',
+    body: 'Paisa asks to read and receive SMS. Your messages are read on the phone and never uploaded anywhere.',
   },
   {
     title: 'It finds your accounts',
@@ -85,9 +85,9 @@ const highlights = [
 
 const privacy = [
   {
-    icon: <WifiOff className={'h-5 w-5'} />,
-    title: 'No internet permission',
-    body: 'The app literally cannot send your data anywhere. No account, no server, no analytics.',
+    icon: <ServerOff className={'h-5 w-5'} />,
+    title: 'Nothing about your money is sent',
+    body: 'No account, no server, no analytics. Paisa goes online only to check for updates and fetch exchange rates.',
   },
   {
     icon: <Lock className={'h-5 w-5'} />,
@@ -121,7 +121,11 @@ const faqs = [
   },
   {
     q: 'Does my data go to a server?',
-    a: 'No. Paisa has no internet permission, no account and no cloud backup. Everything is stored on your phone in an encrypted database. Uninstalling the app removes it all.',
+    a: 'No. Paisa has no account, no analytics and no cloud backup. Your messages, transactions and balances are stored on your phone in an encrypted database, and uninstalling the app removes it all.',
+  },
+  {
+    q: 'Why does Paisa use the internet at all?',
+    a: 'For two things only. It checks whether a newer version exists (you can turn this off in Setup), and when a card is charged in a foreign currency it fetches that day’s European Central Bank rate, sending just the currency code and the date. No amounts, merchants, account numbers or SMS text are ever sent.',
   },
   {
     q: 'Can other people see my balances?',
@@ -213,7 +217,7 @@ export default function PaisaHome() {
             }
           >
             Paisa reads the messages your bank already sends and keeps every balance, card bill and payment up to date.
-            You never type a transaction — and nothing ever leaves your phone.
+            You never type a transaction — and your money data never leaves your phone.
           </p>
           <div className={'mt-8 flex flex-col sm:flex-row gap-3 justify-center lg:justify-start'}>
             <Link
@@ -312,7 +316,7 @@ export default function PaisaHome() {
       {/* ——— Privacy ——— */}
       <Section className={'mt-28'}>
         <SectionHeading eyebrow={'Privacy'} title={'Your money stays on your phone'}>
-          A finance app that reads your messages should never need the internet. Paisa doesn&apos;t have it.
+          Your messages, transactions and balances are read and kept on your phone. None of it is ever sent anywhere.
         </SectionHeading>
         <div className={'mt-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6'}>
           {privacy.map((p) => (
