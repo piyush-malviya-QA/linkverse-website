@@ -9,7 +9,7 @@ const bricolage = Bricolage_Grotesque({ subsets: ['latin'], variable: '--font-di
 
 const TITLE = 'Paisa — Your bank SMS, turned into a private money tracker';
 const DESCRIPTION =
-  'Paisa reads your bank SMS on your Android phone and keeps every balance, card bill and payment up to date — with no internet permission, an encrypted database and a fingerprint lock. You never type a transaction.';
+  'Paisa reads your bank SMS on your Android phone and keeps every balance, card bill and payment up to date — with nothing about your money sent anywhere, an encrypted database and a fingerprint lock. You never type a transaction.';
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://geassforge.com'),
@@ -20,14 +20,14 @@ export const metadata: Metadata = {
     'expense tracker India',
     'SMS expense tracker',
     'bank SMS tracker',
-    'offline money manager',
+    'private money manager',
     'private finance app',
     'credit card outstanding tracker',
     'Paisa',
   ],
   openGraph: {
     title: TITLE,
-    description: 'Bank SMS in, balances out. Private, offline and encrypted — on your phone only.',
+    description: 'Bank SMS in, balances out. Private and encrypted — your money data stays on your phone.',
     url: 'https://geassforge.com/paisa',
     siteName: 'Paisa by GeassForge',
     type: 'website',
@@ -35,7 +35,7 @@ export const metadata: Metadata = {
   twitter: {
     card: 'summary',
     title: TITLE,
-    description: 'Bank SMS in, balances out. Private, offline and encrypted — on your phone only.',
+    description: 'Bank SMS in, balances out. Private and encrypted — your money data stays on your phone.',
   },
 };
 

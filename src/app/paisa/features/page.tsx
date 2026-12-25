@@ -146,7 +146,7 @@ const control: Item[] = [
   {
     icon: icon(ListChecks),
     title: 'Review queue',
-    body: 'Anything Paisa is not sure about — a foreign-currency spend, a message with no account — waits in Review with a badge, instead of being guessed or thrown away.',
+    body: 'Anything Paisa is not sure about — an unknown kind of message, one with no account — waits in Review with a badge, instead of being guessed or thrown away.',
   },
   {
     icon: icon(Ban),

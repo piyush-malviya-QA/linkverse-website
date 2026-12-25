@@ -10,7 +10,7 @@ export const metadata: Metadata = {
 
 export default function PaisaTermsPage() {
   return (
-    <PaisaLegal title={'Terms of Use'} updated={'September 24, 2026'}>
+    <PaisaLegal title={'Terms of Use'} updated={'September 26, 2026'}>
       <p>
         These Terms of Use (“Terms”) govern your use of the Paisa Android app (“Paisa”, “the app”), made by GeassForge
         (“we”, “us”). By installing or using Paisa you agree to these Terms. If you do not agree, please do not use the
@@ -20,8 +20,8 @@ export default function PaisaTermsPage() {
       <h2>What Paisa is</h2>
       <p>
         Paisa is a personal money tracker. It reads SMS messages your bank sends to your phone and uses them to show
-        transactions, balances, credit card outstanding and spending insights. It runs entirely on your phone. How it
-        handles your information is described in the <Link href={'/paisa/privacy'}>Privacy Policy</Link>, which forms
+        transactions, balances, credit card outstanding and spending insights. It runs on your phone; the only internet
+        use is an update check and exchange-rate lookups for foreign-currency charges. How it handles your information is described in the <Link href={'/paisa/privacy'}>Privacy Policy</Link>, which forms
         part of these Terms.
       </p>
 
@@ -48,6 +48,15 @@ export default function PaisaTermsPage() {
         confirmed or estimated and shows gaps it detects, but it can still be wrong or incomplete. Always check your
         bank’s own statement or app before relying on a figure, for example before making a payment or a decision about
         money.
+      </p>
+
+      <h2>Foreign-currency amounts</h2>
+      <p>
+        Amounts charged in foreign currencies are converted to rupees automatically, using either the rupee figure your
+        card’s own messages imply or the European Central Bank reference rate for that day. They are estimates and may
+        differ from your bank statement; you can correct them in the app. Exchange rates come from a third-party service
+        (Frankfurter), and we do not guarantee their accuracy or availability. Until a rate is available, the charge
+        shows as “not in ₹ yet”.
       </p>
 
       <h2>Your licence to use Paisa</h2>
@@ -91,6 +100,11 @@ export default function PaisaTermsPage() {
         We may update Paisa to fix problems, support new message formats or add features, and we may stop offering it.
         Paisa depends on Android and on the SMS formats banks use, which we do not control, so we do not guarantee it
         will keep working with every bank, phone or Android version.
+      </p>
+      <p>
+        Paisa can check for a newer version and tell you when one exists (you can turn this off in Setup → Updates).
+        It never downloads or installs an update by itself; you choose whether to get it from{' '}
+        <Link href={'/paisa/download'}>the download page</Link> or the store you installed from.
       </p>
 
       <h2>Disclaimer</h2>
