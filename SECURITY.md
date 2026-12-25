@@ -1,14 +1,9 @@
-- [Security Policy](#security-policy)
-  - [Reporting a Vulnerability](#reporting-a-vulnerability)
+# Security
 
-# Security policy
+Found a security problem in this website, LinkVerse or Paisa? Email [support@geassforge.com](mailto:support@geassforge.com)
 
-## Reporting a vulnerability
+Please don't open a GitHub issue for it. Tell us these things in the email
 
-Please see the [Paddle Vulnerability Disclosure Policy](https://www.paddle.com/vulnerability-disclosure-policy) and
-report any vulnerabilities using https://vdp.paddle.com/p/Report-a-Vulnerability.
-
-> [!WARNING]
-> Do not create issues for potential security vulnerabilities. Issues are public and can be seen by potentially malicious actors.
-
-Thanks for helping to make the Paddle platform safe for everyone.
+1. What the problem is
+2. The steps to see it
+3. What someone could do with it
